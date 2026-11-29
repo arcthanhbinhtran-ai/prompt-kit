@@ -26,6 +26,38 @@
       ]
     },
     {
+      "file": "ghi-bai-hoc.md",
+      "name": "ghi-bai-hoc",
+      "title": "Ghi bài học sau khi sửa lỗi",
+      "description": "Dùng ngay sau khi người dùng chỉ ra một lỗi Claude làm sai trong bản vẽ / hồ sơ / quy trình (VD \"sai rồi\", \"lần sau đừng…\", \"nhớ là…\"), hoặc khi kiểm tra hồ sơ thấy lỗi lặp lại. Ghi bài học vào bai-hoc.md và đề xuất đưa vào quy chuẩn hay skill khi lỗi lặp từ 2 lần.",
+      "tags": [
+        "bai-hoc",
+        "bao-tri",
+        "quy-chuan"
+      ],
+      "skill": true,
+      "variables": []
+    },
+    {
+      "file": "kiem-tra-ho-so.md",
+      "name": "kiem-tra-ho-so",
+      "title": "Kiểm tra hồ sơ trước khi giao (ĐẠT / KHÔNG ĐẠT)",
+      "description": "Dùng trước khi giao bất kỳ bộ bản vẽ, PDF hồ sơ hay file CAD/Rhino nào, hoặc khi người dùng nói \"kiểm tra hồ sơ\", \"soát bản vẽ\", \"check PDF\". Soát đủ bản vẽ theo giai đoạn, tỷ lệ, khung tên, font, ghi chú, kích thước, bookmark, rồi kết luận ĐẠT hoặc KHÔNG ĐẠT.",
+      "tags": [
+        "kiem-tra",
+        "ban-ve",
+        "pdf",
+        "cad",
+        "quy-chuan"
+      ],
+      "skill": true,
+      "variables": [
+        "ten_du_an",
+        "giai_doan",
+        "loai_file"
+      ]
+    },
+    {
       "file": "pdf-bookmark.md",
       "name": "pdf-bookmark",
       "title": "Tạo bookmark cho hồ sơ bản vẽ PDF",
@@ -37,6 +69,69 @@
       ],
       "skill": true,
       "variables": []
+    },
+    {
+      "file": "quy-chuan-ho-so.md",
+      "name": "quy-chuan-ho-so",
+      "title": "Quy chuẩn hồ sơ chung (luật gốc cho mọi bản vẽ)",
+      "description": "Luật trình bày chung cho mọi bản vẽ, hồ sơ PDF, file CAD/Rhino của văn phòng — font, tỷ lệ, cỡ chữ, nét, kích thước, ghi chú, khung tên, tổ chức file. Đọc TRƯỚC khi làm bất kỳ bản vẽ, layout, PDF hồ sơ hay file CAD nào, và khi skill khác ghi \"theo quy chuẩn hồ sơ\".",
+      "tags": [
+        "quy-chuan",
+        "ban-ve",
+        "cad",
+        "rhino",
+        "pdf",
+        "luat-chung"
+      ],
+      "skill": true,
+      "variables": []
+    },
+    {
+      "file": "ra-soat-skill.md",
+      "name": "ra-soat-skill",
+      "title": "Rà soát chất lượng bộ skill",
+      "description": "Dùng khi muốn kiểm tra định kỳ (hằng tuần) toàn bộ skill / prompt của văn phòng — tìm skill trùng nhau, mô tả mơ hồ, luật lỗi thời, skill lâu không dùng — hoặc khi người dùng nói \"rà skill\", \"kiểm kê skill\", \"dọn skill\".",
+      "tags": [
+        "skill",
+        "bao-tri",
+        "kiem-tra"
+      ],
+      "skill": true,
+      "variables": [
+        "che_do"
+      ]
+    },
+    {
+      "file": "rut-quy-chuan-chung.md",
+      "name": "rut-quy-chuan-chung",
+      "title": "Gom luật lặp lại vào quy chuẩn chung",
+      "description": "Dùng khi muốn rà các skill / prompt để tìm luật trình bày bị chép lặp ở nhiều nơi (font, tỷ lệ, nét, ghi chú, khung tên…) và gom về file quy-chuan-ho-so, hoặc khi người dùng nói \"gom luật\", \"dọn quy chuẩn\", \"rút luật chung\".",
+      "tags": [
+        "quy-chuan",
+        "bao-tri",
+        "skill"
+      ],
+      "skill": true,
+      "variables": [
+        "pham_vi"
+      ]
+    },
+    {
+      "file": "rut-quy-chuan-tu-ho-so-mau.md",
+      "name": "rut-quy-chuan-tu-ho-so-mau",
+      "title": "Rút quy chuẩn từ bộ hồ sơ mẫu",
+      "description": "Dùng khi có một bộ hồ sơ cũ đạt chuẩn (PDF / DWG / LayOut) của công ty hoặc chủ đầu tư và muốn rút ra luật trình bày để AI làm theo — bố cục, khung tên, font, cỡ chữ, nét, ký hiệu, cách đặt tên tờ. Cũng dùng khi người dùng nói \"học theo hồ sơ mẫu\", \"làm giống bộ này\".",
+      "tags": [
+        "quy-chuan",
+        "ho-so-mau",
+        "phan-tich"
+      ],
+      "skill": true,
+      "variables": [
+        "ten_don_vi",
+        "duong_dan_mau",
+        "nhom_can_rut"
+      ]
     },
     {
       "file": "thu-nghiem-vat-lieu-va-pattern-mat-dung.md",
