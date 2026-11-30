@@ -87,6 +87,25 @@
       "variables": []
     },
     {
+      "file": "quy-chuan-hot.md",
+      "name": "quy-chuan-hot",
+      "title": "Quy chuẩn HOT (quy trình và danh mục bản vẽ)",
+      "description": "Quy chuẩn riêng của HOT — các phase thiết kế, danh mục bản vẽ từng phase, cách đặt mã bản vẽ, nội dung bắt buộc từng loại bản vẽ, các cuộc họp chốt. Đọc khi làm, đặt tên hay kiểm tra hồ sơ cho dự án HOT (VD GVB), hoặc khi người dùng nói \"theo HOT\", \"quy trình HOT\", \"mã bản vẽ HOT\", \"danh mục bản vẽ phase…\".",
+      "tags": [
+        "quy-chuan",
+        "hot",
+        "quy-trinh",
+        "danh-muc",
+        "ma-ban-ve"
+      ],
+      "skill": true,
+      "variables": [
+        "ten_du_an",
+        "phase",
+        "so_tang"
+      ]
+    },
+    {
       "file": "ra-soat-skill.md",
       "name": "ra-soat-skill",
       "title": "Rà soát chất lượng bộ skill",
