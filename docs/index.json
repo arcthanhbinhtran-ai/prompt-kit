@@ -1,6 +1,48 @@
 {
   "prompts": [
     {
+      "file": "danh-sach-cay-canh-quan.md",
+      "name": "danh-sach-cay-canh-quan",
+      "title": "Gợi ý danh sách cây cảnh quan",
+      "description": "Dùng khi cần chọn loại cây cho một khu vực cảnh quan theo khí hậu, vị trí, công năng và lập bảng thống kê cây.",
+      "tags": [
+        "cay-xanh",
+        "canh-quan",
+        "thong-ke",
+        "trong-cay"
+      ],
+      "skill": true,
+      "variables": [
+        "khu_vuc",
+        "vung_khi_hau",
+        "dieu_kien_nang",
+        "nhom_cay",
+        "tieu_chi",
+        "so_luong_goi_y",
+        "dang_bang"
+      ]
+    },
+    {
+      "file": "dich-thuat-ngu-kien-truc.md",
+      "name": "dich-thuat-ngu-kien-truc",
+      "title": "Dịch Việt – Anh chuyên ngành kiến trúc",
+      "description": "Dùng khi cần dịch ghi chú bản vẽ, tên bản vẽ, thuyết minh hoặc email giữa tiếng Việt và tiếng Anh với đúng thuật ngữ kiến trúc, cảnh quan, xây dựng.",
+      "tags": [
+        "dich",
+        "tieng-anh",
+        "thuat-ngu",
+        "ban-ve"
+      ],
+      "skill": true,
+      "variables": [
+        "chieu_dich",
+        "loai_noi_dung",
+        "trinh_bay",
+        "van_phong",
+        "bang_thuat_ngu"
+      ]
+    },
+    {
       "file": "dien-hoa-kien-truc.md",
       "name": "dien-hoa-kien-truc",
       "title": "Diễn họa kiến trúc",
@@ -173,6 +215,70 @@
         "yeu_cau_chinh_sua",
         "dieu_chinh_kich_thuoc_mat_do",
         "do_thoang_muc_tieu"
+      ]
+    },
+    {
+      "file": "thuyet-minh-thiet-ke.md",
+      "name": "thuyet-minh-thiet-ke",
+      "title": "Viết thuyết minh phương án thiết kế",
+      "description": "Dùng khi cần viết đoạn thuyết minh ý tưởng, phương án kiến trúc hoặc cảnh quan để đưa vào hồ sơ, slide trình bày hay bảng vẽ.",
+      "tags": [
+        "thuyet-minh",
+        "y-tuong",
+        "phuong-an",
+        "ho-so"
+      ],
+      "skill": true,
+      "variables": [
+        "ten_du_an",
+        "loai_cong_trinh",
+        "dung_cho",
+        "thong_tin_du_an",
+        "cac_muc",
+        "giong_van",
+        "do_dai",
+        "ngon_ngu"
+      ]
+    },
+    {
+      "file": "tom-tat-tai-lieu.md",
+      "name": "tom-tat-tai-lieu",
+      "title": "Tóm tắt tài liệu / biên bản họp",
+      "description": "Dùng khi cần rút gọn tài liệu dài, file PDF, ghi chú hoặc nội dung cuộc họp thành các ý chính và việc cần làm.",
+      "tags": [
+        "tom-tat",
+        "bien-ban",
+        "hop",
+        "tai-lieu"
+      ],
+      "skill": true,
+      "variables": [
+        "loai_tai_lieu",
+        "nguoi_doc",
+        "cach_trinh_bay",
+        "can_lay",
+        "luu_y_them"
+      ]
+    },
+    {
+      "file": "viet-email-cong-viec.md",
+      "name": "viet-email-cong-viec",
+      "title": "Viết email / tin nhắn công việc",
+      "description": "Dùng khi cần soạn nhanh email, tin nhắn Zalo hoặc thư gửi chủ đầu tư, đối tác, đồng nghiệp với giọng văn đúng mực.",
+      "tags": [
+        "email",
+        "tin-nhan",
+        "van-ban",
+        "giao-tiep"
+      ],
+      "skill": true,
+      "variables": [
+        "loai_van_ban",
+        "nguoi_nhan",
+        "noi_dung_chinh",
+        "giong_van",
+        "do_dai",
+        "kem_theo"
       ]
     }
   ]
