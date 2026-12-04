@@ -15,6 +15,7 @@ Bản in để họp: `HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, scri
 - Có tag trông như trùng, nhưng khi kết hợp với component thì hợp lý: một vật chỉ hiện khi mọi tag chứa nó đều bật.
 - **Tag không có số là lỗi** (tag CAD, thư viện, tạm): gom về tag có số hoặc xoá trước khi ra hồ sơ.
 - **Số nào chưa dùng thì không tạo tag**, không để tag trống.
+- **Ngoại lệ – tag khung luôn giữ, kể cả khi trống:** 000 - AROUND, 001 - GROUND, tag tầng 0X0 (010 - 1ST, 020 - 2ND, 030 - 3RD…, đủ số tầng của công trình), 100 - ROOF, 101 - Roof finished, 102 - Roof frame. Khi dọn tag không được xoá các tag này.
 
 ## 2. Dải số
 
@@ -150,4 +151,5 @@ Chữ đầu tag 5D+ (suy từ tên, chưa có tài liệu xác nhận): A = ki�
 1. Liệt kê mọi tag kèm số đối tượng; đánh dấu tag không số, tag sai dải, tag rỗng, mặt/cạnh gắn tag trực tiếp.
 2. Đề xuất gom: tag thư viện cửa → 160/161/163; tag theo vật liệu → trả mặt về Untagged rồi xoá; tag làm việc → 990–993.
 3. **Nội thất phải nằm ở 150** – nếu để Untagged hoặc chung tag tường, mặt bằng cắt sẽ hatch nội thất như tường.
-4. Không tự đổi tên / xoá tag hàng loạt khi chưa được duyệt; không tự lưu file .skp.
+4. Khi xoá tag rỗng: đếm theo đồ **đang đặt trong model** (không tính definition thư viện chưa dùng) và chừa các tag khung ở mục 1.
+5. Không tự đổi tên / xoá tag hàng loạt khi chưa được duyệt; không tự lưu file .skp.
