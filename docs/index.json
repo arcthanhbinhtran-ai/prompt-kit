@@ -68,6 +68,21 @@
       ]
     },
     {
+      "file": "don-vat-lieu-hot.md",
+      "name": "don-vat-lieu-hot",
+      "title": "Dọn vật liệu SketchUp HOT (bản 1)",
+      "description": "Quy tắc dọn vật liệu SketchUp của văn phòng HOT: giữ vật liệu tiếng Việt, gộp trùng màu, vật liệu chuẩn (SECTION CUT WALL, NHÔM, KÍNH, cây), sửa lỗi mặt. Đọc TRƯỚC khi dọn hoặc gán vật liệu cho model SketchUp của HOT.",
+      "tags": [
+        "sketchup",
+        "vat-lieu",
+        "material",
+        "hot",
+        "quy-chuan"
+      ],
+      "skill": true,
+      "variables": []
+    },
+    {
       "file": "ghi-bai-hoc.md",
       "name": "ghi-bai-hoc",
       "title": "Ghi bài học sau khi sửa lỗi",
