@@ -129,6 +129,21 @@
       "variables": []
     },
     {
+      "file": "quy-tac-tag-hot.md",
+      "name": "quy-tac-tag-hot",
+      "title": "Quy tắc tag SketchUp HOT (bản 4.3)",
+      "description": "Dùng trước khi gắn tag, dọn file hay khai 5D+ cho mô hình SketchUp của HOT. Cách đánh số tag, nguyên tắc, và bảng ghép sang 5D+.",
+      "tags": [
+        "sketchup",
+        "tag",
+        "hot",
+        "5d",
+        "ho-so"
+      ],
+      "skill": true,
+      "variables": []
+    },
+    {
       "file": "ra-soat-skill.md",
       "name": "ra-soat-skill",
       "title": "Rà soát chất lượng bộ skill",
