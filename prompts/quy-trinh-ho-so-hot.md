@@ -63,7 +63,11 @@ Người vẽ sửa tiếp trên file gốc của họ, nên bản mới **khôn
 - Update → Section Hatches của 5D+ và hatch theo tag của Curic Section từng không chạy → hatch tự ghép ở bước D.
 
 ## 5. Bộ script mẫu
-Bộ script đầy đủ (xuất ảnh Ruby, ghép tờ Python, danh mục Excel, PDF khung trống) nằm trong thư mục công trình mẫu trên máy văn phòng, kèm `CLAUDE.md` của công trình đó. Công trình mới: chép bộ script sang, chỉ đổi file dữ liệu và đường dẫn. Dữ liệu công trình **không đưa lên repo này** (repo công khai).
+Bộ script đầy đủ (xuất ảnh Ruby, ghép tờ Python, danh mục Excel, PDF khung trống, các bước dựng lại bản TEST, nhật ký) lưu trên **Google Drive của anh, thư mục `HOT - BO SCRIPT HO SO`**, mỗi lần một file `.zip` ghi ngày; lấy file mới nhất. Trong zip có `CLAUDE.md` của công trình mẫu – đọc file đó trước.
+- Máy chưa có bộ script: tìm thư mục trên trong Drive (Drive for Desktop hoặc connector Google Drive), tải zip mới nhất, giải nén vào thư mục công trình. Không thấy thì hỏi anh.
+- Công trình mới: chỉ đổi file dữ liệu và đường dẫn ở đầu script. Zip **không kèm** font UTM Avo, logo và PDF mẫu khung HOT – lấy từ hồ sơ cũ của văn phòng.
+- Sau mỗi đợt sửa script đáng kể: nén lại, chép bản mới lên thư mục Drive đó (giữ bản cũ).
+- Dữ liệu công trình **không đưa lên repo này** (repo công khai).
 
 ```bang-tich
 # Công trình
