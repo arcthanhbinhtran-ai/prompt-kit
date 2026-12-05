@@ -144,6 +144,25 @@
       "variables": []
     },
     {
+      "file": "quy-trinh-ho-so-hot.md",
+      "name": "quy-trinh-ho-so-hot",
+      "title": "Quy trình hồ sơ HOT từ SketchUp + 5D+",
+      "description": "Dùng khi triển khai hoặc cập nhật bộ hồ sơ bản vẽ của HOT (House on Tree) từ file SketchUp - dọn file, gắn tag, khai 5D+, tạo scene, xuất ảnh, ghép tờ A3, soát PDF - hoặc khi người dùng nói \"đọc repo HOT - Hồ sơ\", \"triển khai hồ sơ HOT\", \"ra hồ sơ từ file su\".",
+      "tags": [
+        "hot",
+        "ho-so",
+        "sketchup",
+        "5d",
+        "quy-trinh",
+        "ban-ve"
+      ],
+      "skill": true,
+      "variables": [
+        "ten_cong_trinh",
+        "viec"
+      ]
+    },
+    {
       "file": "ra-soat-skill.md",
       "name": "ra-soat-skill",
       "title": "Rà soát chất lượng bộ skill",
