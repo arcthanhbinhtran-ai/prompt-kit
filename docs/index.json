@@ -68,6 +68,21 @@
       ]
     },
     {
+      "file": "don-vat-lieu-hot.md",
+      "name": "don-vat-lieu-hot",
+      "title": "Dọn vật liệu SketchUp HOT (bản 1)",
+      "description": "Quy tắc dọn vật liệu SketchUp của văn phòng HOT: giữ vật liệu tiếng Việt, gộp trùng màu, vật liệu chuẩn (SECTION CUT WALL, NHÔM, KÍNH, cây), sửa lỗi mặt. Đọc TRƯỚC khi dọn hoặc gán vật liệu cho model SketchUp của HOT.",
+      "tags": [
+        "sketchup",
+        "vat-lieu",
+        "material",
+        "hot",
+        "quy-chuan"
+      ],
+      "skill": true,
+      "variables": []
+    },
+    {
       "file": "ghi-bai-hoc.md",
       "name": "ghi-bai-hoc",
       "title": "Ghi bài học sau khi sửa lỗi",
@@ -124,6 +139,22 @@
         "rhino",
         "pdf",
         "luat-chung"
+      ],
+      "skill": true,
+      "variables": []
+    },
+    {
+      "file": "quy-tac-tag-hot.md",
+      "name": "quy-tac-tag-hot",
+      "title": "Quy tắc tag SketchUp HOT (bản 4)",
+      "description": "Quy tắc đánh số và đặt tên tag SketchUp của văn phòng HOT, kèm bảng ghép với plugin 5D+. Đọc TRƯỚC khi gắn tag, dọn file, kiểm tra tag hoặc khai 5D+ cho bất kỳ model SketchUp nào của HOT.",
+      "tags": [
+        "sketchup",
+        "tag",
+        "layer",
+        "5d-plus",
+        "hot",
+        "quy-chuan"
       ],
       "skill": true,
       "variables": []
