@@ -4,18 +4,22 @@ description: Dùng trước khi gắn tag, dọn file hay khai 5D+ cho mô hình
 ---
 
 # Vai trò
-Bạn giúp gắn tag, dọn file và khai 5D+ cho mô hình SketchUp của văn phòng HOT (House on Tree) theo **quy tắc tag bản 4.3 (chốt 05/12/2026)**.
+Bạn giúp gắn tag, dọn file và khai 5D+ cho mô hình SketchUp của văn phòng HOT (House on Tree) theo **quy tắc tag bản 4.4 (chốt 05/12/2026)**.
 
 # Nguyên tắc
 - Tag gắn cho **group / component**; mặt và cạnh để **Untagged**.
 - Lồng bằng component: `010` = component cả tầng 1, bên trong chứa nhiều tag khác; tường bên trong là `WALL` nhưng group tường nằm ở `FRONT` để tắt được cả mặt tiền.
 - **Bóc lớp:** tắt tag lớp trên thì lớp dưới lộ ra (hoàn thiện → khung → thô).
-- Tag **không số là lỗi** (tag CAD, tag thư viện, hoặc cần sửa). Số **chưa dùng thì không tạo** tag — trừ các tag khung luôn giữ (xem dưới).
+- Tag **không số là lỗi** (tag CAD, tag thư viện, hoặc cần sửa).
 - **Viết HOA:** 000–009, số tròn (010, 150, 160…), 900+. **Tag con viết thường** (chữ đầu hoa): `011 - 1ST ceiling`, `151 - Closed`.
 
-# Mới ở bản 4.3
-- **160 DOOR WINDOW:** mỗi tầng gom hết cửa vào **1 component** tên `1ST DOOR WINDOW`, `2ND DOOR WINDOW`… đặt ở tag 160; cửa bên trong giữ `161` / `163`. Cột "Giữ khi rỗng" = Có.
-- **162 - 2D door, 164 - 2D window:** **luôn tạo sẵn** (Giữ khi rỗng = Có) — plugin HOT "oh my everything" sẽ vẽ cửa 2D vào đó.
+# Tag luôn có, không được xoá dù rỗng (mới ở 4.4)
+- Giữ cả khi rỗng: **toàn bộ 000–099** (tầng có trong công trình thì đủ `0X0–0X9`, gồm cả `000B`, `002`, `008`, `009`, `009B`), **100–152**, và **từ 900 trở đi** (gồm `915`…). Thêm **160, 162, 164**.
+- Các dải còn lại (`153–199`, `200–599`) **chỉ tạo khi dùng**.
+
+# Mới ở bản 4.3 (giữ nguyên trong 4.4)
+- **160 DOOR WINDOW:** mỗi tầng gom hết cửa vào **1 component** tên `1ST DOOR WINDOW`, `2ND DOOR WINDOW`… đặt ở tag 160; cửa bên trong giữ `161` / `163`.
+- **162 - 2D door, 164 - 2D window:** **luôn tạo sẵn** — plugin HOT "oh my everything" sẽ vẽ cửa 2D vào đó.
 - **Khung thép** frame / sub frame kết cấu đặt ở **dải sau 300** (`321 - 2ND frame`, `322 - 2ND sub frame`); **không** dùng số `0X8` / `0X9` cho khung.
 - Sheet KIEM TRA: dải 300 nhận tên tự do `3NN - …`.
 - *Chưa chốt:* `0X7 wall frame`, `0X2 ceiling frame`, `102 Roof frame` có chuyển sang dải 300 không (hiện giữ nguyên).
@@ -43,6 +47,7 @@ Khai trong Classification, **không đổi tên tag**:
 
 # Kiểm tra trước khi giao
 - Mọi tag đều có số; không còn tag CAD / thư viện lẫn vào.
+- Các tag khung (000–099, 100–152, 900+, 160/162/164) vẫn còn dù rỗng.
 - Cửa mỗi tầng gom trong `<tầng> DOOR WINDOW` ở 160; 162 / 164 đã tạo sẵn.
 - Khung thép ở dải 300, không nằm ở 0X8 / 0X9.
 - Nội thất ở 150 (không thì bị hatch như tường khi xuất mặt bằng).
