@@ -1,15 +1,15 @@
 ---
-title: Quy tắc tag SketchUp HOT (bản 4.1)
+title: Quy tắc tag SketchUp HOT (bản 4.2)
 description: Quy tắc đánh số và đặt tên tag SketchUp của văn phòng HOT, kèm bảng ghép với plugin 5D+. Đọc TRƯỚC khi gắn tag, dọn file, kiểm tra tag hoặc khai 5D+ cho bất kỳ model SketchUp nào của HOT.
 tags: [sketchup, tag, layer, 5d-plus, hot, quy-chuan]
 skill: true
 ---
 
-# Quy tắc tag SketchUp HOT – bản 4.1 (05/12/2026)
+# Quy tắc tag SketchUp HOT – bản 4.2 (05/12/2026)
 
 **Bản gốc là file Excel `quy-tac/HOT - QUY TAC TAG SKETCHUP.xlsx`** (sinh từ `quy-tac/mk_tag_xlsx.py`), có sheet KIEM TRA để dán danh sách tag của model và tự báo lỗi. Khi đổi quy tắc: sửa script → chạy lại → cập nhật file này → chép Excel lên Drive.
 
-Bản in để họp: `HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, script `phase3/mk_tag.py` trong repo `lth-cabin-ho-so-concept`).
+Bản in để họp: `quy-tac/HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, sinh bằng `phase3/mk_tag.py` trong repo `lth-cabin-ho-so-concept`).
 
 ## 1. Nguyên tắc chung
 
@@ -20,7 +20,7 @@ Bản in để họp: `HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, scri
 - **Tag không có số là lỗi** (tag CAD, thư viện, tạm): gom về tag có số hoặc xoá trước khi ra hồ sơ.
 - **Số nào chưa dùng thì không tạo tag**, không để tag trống.
 - **Ngoại lệ – tag khung luôn giữ, kể cả khi trống:** 000 - AROUND, 001 - GROUND, tag tầng 0X0 (010 - 1ST, 020 - 2ND, 030 - 3RD…, đủ số tầng của công trình), 100 - ROOF, 101 - Roof finished, 102 - Roof frame. Khi dọn tag không được xoá các tag này.
-- **Folder tag:** `REF` gom tag tham chiếu vật liệu tên "1. …" (không xoá); `NamO` gom tag thư viện cửa NamO (giữ tên); `181 - Lighting` gom các loại đèn 181.x; `5D+` cho tag Classification của 5D+ (đề xuất, chờ thử).
+- **Folder tag:** `REF` gom tag tham chiếu vật liệu tên "1. …" (không xoá); `NamO` gom tag thư viện cửa NamO (giữ tên); `170 - LIGHTING` gom các loại đèn 170.x; `5D+` cho tag Classification của 5D+ (đề xuất, chờ thử).
 - **Cửa đi / cửa sổ:** bậu cách sàn > 150 mm là cửa sổ (163), còn lại là cửa đi (161). Tên component cửa không ghi "Vẽ tay".
 - **Tên tầng:** 1ST, 2ND, 3RD, 4TH…; hầm BM; mái RF.
 
@@ -93,14 +93,13 @@ Tầng khác cộng 10: `020 - 2ND`, `021 - 2ND ceiling` … `029 - 2ND floor`; 
 | 162 - 2D door | ký hiệu cửa đi mở 2D trên mặt bằng |
 | 163 - Window | cửa sổ, vách kính |
 | 164 - 2D window | ký hiệu cửa sổ 2D trên mặt bằng |
-| 170 - MECHANICAL | cơ, điện lạnh: máy lạnh, cục nóng, quạt hút… |
-| 180 - ELECTRICAL | điện (cả cụm) |
-| 181 - Lighting | đèn; loại đèn là tag con 181.x trong folder "181 - Lighting" |
-| 182 - Socket | ổ cắm |
-| 183 - Switch | công tắc |
-| 190 - PLUMBING | nước (cấp, thoát, thiết bị vệ sinh) |
+| 170 - LIGHTING | đèn; loại đèn là tag con 170.x trong folder "170 - LIGHTING" |
+| 180 - MEP | cơ điện (cả cụm) |
+| 181 · 182 · 183 - Mechanical 1 · 2 · 3 | cơ, điện lạnh: máy lạnh, cục nóng, quạt hút… |
+| 184 · 185 · 186 - Electrical 1 · 2 · 3 | điện: ổ cắm, công tắc, tủ điện… |
+| 187 · 188 · 189 - Plumbing 1 · 2 · 3 | nước: cấp, thoát, thiết bị vệ sinh… |
 
-Tag con 184–189 (điện) chỉ tạo khi công trình cần.
+181–189 là tên tạm, nằm trong 180 - MEP; đặt lại nội dung từng nhóm theo công trình. Chỉ tạo tag khi công trình cần.
 
 ## 7. Dải 200–599
 
@@ -148,7 +147,7 @@ Khai trong cài đặt 5D+ (sheet Classification), **không đổi tên tag tron
 | 015 · 025 … (wall) | A. WALL | tường – khai từng tầng (đề xuất) |
 | 019 · 029 … (floor) | S. SLAB | sàn thô – khai từng tầng (đề xuất) |
 | 210 | A. SPACE | khối phòng: tên + diện tích |
-| 170 · 180 · 190 | chưa ghép | tra danh sách cơ điện của 5D+ |
+| 170 · 180–189 | chưa ghép | tra danh sách cơ điện của 5D+ |
 | 900 | !grid | lưới trục 5D+ (dấu ! = tag hệ thống) |
 | 994 | 2. PROPERTY BOUNDARY | ranh đất |
 | 995 · 998 · 999 | 1. HUMAN · VEHICLE · VEGETATION | người · xe · cây |

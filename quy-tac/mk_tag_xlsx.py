@@ -7,7 +7,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import FormulaRule
 
-BAN='Bản 4.1 - 05/12/2026'
+BAN='Bản 4.2 - 05/12/2026'
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'HOT - QUY TAC TAG SKETCHUP.xlsx')
 
 # (so, ten chuan, dai, tag cha, chua gi, giu khi rong, tag 5D+, folder, ghi chu)
@@ -53,12 +53,17 @@ TAGS+=[
 ('162','162 - 2D door','100-199','160','ký hiệu cửa đi mở 2D trên mặt bằng','','','',''),
 ('163','163 - Window','100-199','160','cửa sổ, vách kính (bậu > 150 mm so với sàn)','','A. WINDOW','NamO',''),
 ('164','164 - 2D window','100-199','160','ký hiệu cửa sổ 2D trên mặt bằng','','','',''),
-('170','170 - MECHANICAL','100-199','','cơ, điện lạnh: máy lạnh, cục nóng, quạt hút…','','','','5D+ chưa ghép'),
-('180','180 - ELECTRICAL','100-199','','điện (cả cụm)','','','','5D+ chưa ghép'),
-('181','181 - Lighting','100-199','180','đèn; loại đèn là tag con 181.x','','','181 - Lighting',''),
-('182','182 - Socket','100-199','180','ổ cắm','','','',''),
-('183','183 - Switch','100-199','180','công tắc','','','','184-189: chỉ tạo khi cần'),
-('190','190 - PLUMBING','100-199','','nước: cấp, thoát, thiết bị vệ sinh','','','','5D+ chưa ghép'),
+('170','170 - LIGHTING','100-199','','đèn; loại đèn là tag con 170.x','','','170 - LIGHTING','5D+ chưa ghép'),
+('180','180 - MEP','100-199','','cơ điện (cả cụm): cơ, điện, nước','','','','5D+ chưa ghép'),
+('181','181 - Mechanical 1','100-199','180','cơ, điện lạnh: máy lạnh, cục nóng, quạt hút…','','','','tên tạm, đặt lại theo công trình'),
+('182','182 - Mechanical 2','100-199','180','cơ - nhóm 2','','','','tên tạm'),
+('183','183 - Mechanical 3','100-199','180','cơ - nhóm 3','','','','tên tạm'),
+('184','184 - Electrical 1','100-199','180','điện: ổ cắm, công tắc, tủ điện…','','','','tên tạm, đặt lại theo công trình'),
+('185','185 - Electrical 2','100-199','180','điện - nhóm 2','','','','tên tạm'),
+('186','186 - Electrical 3','100-199','180','điện - nhóm 3','','','','tên tạm'),
+('187','187 - Plumbing 1','100-199','180','nước: cấp, thoát, thiết bị vệ sinh…','','','','tên tạm, đặt lại theo công trình'),
+('188','188 - Plumbing 2','100-199','180','nước - nhóm 2','','','','tên tạm'),
+('189','189 - Plumbing 3','100-199','180','nước - nhóm 3','','','','tên tạm'),
 ('201','201 - Axis','200-299','','trục đề xuất HOT, mỗi tầng 1 group','','','',''),
 ('203','203 - Cote layout','200-299','','cao độ (cote) trên layout','','','',''),
 ('210','210 - SPACE','200-299','','khối phòng: tên + diện tích, dùng chung mã phòng','','A. SPACE','',''),
@@ -84,7 +89,7 @@ DAI=[('000-009','Quản lý xem','bao cảnh, cột, dầm, hướng, thang','VI
 ('900-999','Phụ trợ','lưới, ẩn, ghi chú, flycam, ranh đất, người, xe, cây','VIẾT HOA')]
 FOLDERS=[('REF','tag tham chiếu vật liệu tên "1. …" - gom vào folder, không xoá','đã chốt'),
 ('NamO','tag thư viện cửa NamO - giữ nguyên tên, gom vào folder','đã chốt'),
-('181 - Lighting','các loại đèn 181.x','đã chốt'),
+('170 - LIGHTING','các loại đèn 170.x','đã chốt'),
 ('5D+','tag Classification của 5D+ (A., S., L., Q., 1./2./3., !grid)','đề xuất - chờ thử 5D+')]
 RULES=['Tag gắn cho group / component; mặt và cạnh để Untagged.',
 'Lồng bằng component: 010 = component cả tầng 1, bên trong nhiều tag khác. Group tường bên trong là WALL nhưng có thể nằm ở FRONT để tắt cả mặt tiền.',
