@@ -7,6 +7,15 @@ description: Quy tắc đánh số và đặt tên tag SketchUp của văn phòn
 
 **Bản gốc là file Excel `quy-tac/HOT - QUY TAC TAG SKETCHUP.xlsx`** (sinh từ `quy-tac/mk_tag_xlsx.py`), có sheet KIEM TRA để dán danh sách tag của model và tự báo lỗi. Khi đổi quy tắc: sửa script → chạy lại → cập nhật file này → chép Excel lên Drive.
 
+**Nơi lưu (tìm lại ở đây):**
+
+| Nơi | Đường dẫn | Vai trò |
+|---|---|---|
+| Repo prompt-kit | `quy-tac/HOT - QUY TAC TAG SKETCHUP.xlsx` · `quy-tac/HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` · `quy-tac/mk_tag_xlsx.py` | **bản gốc**, sửa ở đây |
+| Google Drive | `G:\My Drive\00.WORK\_QUY TAC HOT\` (Excel + PDF) | bản chép để mở nhanh, phát cho phòng – không sửa tay |
+| Máy anh (LTH) | `C:\Users\Admin\Desktop\BINH\LTH\_layout\cabin\phase3\` | bản đi kèm hồ sơ cabin |
+| Repo lth-cabin-ho-so-concept | `phase3/mk_tag.py` | script sinh PDF họp |
+
 Bản in để họp: `quy-tac/HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, sinh bằng `phase3/mk_tag.py` trong repo `lth-cabin-ho-so-concept`).
 
 ## 1. Nguyên tắc chung
