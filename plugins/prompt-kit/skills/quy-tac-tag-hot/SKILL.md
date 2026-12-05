@@ -3,7 +3,9 @@ name: quy-tac-tag-hot
 description: Quy tắc đánh số và đặt tên tag SketchUp của văn phòng HOT, kèm bảng ghép với plugin 5D+. Đọc TRƯỚC khi gắn tag, dọn file, kiểm tra tag hoặc khai 5D+ cho bất kỳ model SketchUp nào của HOT.
 ---
 
-# Quy tắc tag SketchUp HOT – bản 4 (đã họp chốt 04/12/2026)
+# Quy tắc tag SketchUp HOT – bản 4.1 (05/12/2026)
+
+**Bản gốc là file Excel `quy-tac/HOT - QUY TAC TAG SKETCHUP.xlsx`** (sinh từ `quy-tac/mk_tag_xlsx.py`), có sheet KIEM TRA để dán danh sách tag của model và tự báo lỗi. Khi đổi quy tắc: sửa script → chạy lại → cập nhật file này → chép Excel lên Drive.
 
 Bản in để họp: `HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, script `phase3/mk_tag.py` trong repo `lth-cabin-ho-so-concept`).
 
@@ -16,6 +18,9 @@ Bản in để họp: `HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, scri
 - **Tag không có số là lỗi** (tag CAD, thư viện, tạm): gom về tag có số hoặc xoá trước khi ra hồ sơ.
 - **Số nào chưa dùng thì không tạo tag**, không để tag trống.
 - **Ngoại lệ – tag khung luôn giữ, kể cả khi trống:** 000 - AROUND, 001 - GROUND, tag tầng 0X0 (010 - 1ST, 020 - 2ND, 030 - 3RD…, đủ số tầng của công trình), 100 - ROOF, 101 - Roof finished, 102 - Roof frame. Khi dọn tag không được xoá các tag này.
+- **Folder tag:** `REF` gom tag tham chiếu vật liệu tên "1. …" (không xoá); `NamO` gom tag thư viện cửa NamO (giữ tên); `181 - Lighting` gom các loại đèn 181.x; `5D+` cho tag Classification của 5D+ (đề xuất, chờ thử).
+- **Cửa đi / cửa sổ:** bậu cách sàn > 150 mm là cửa sổ (163), còn lại là cửa đi (161). Tên component cửa không ghi "Vẽ tay".
+- **Tên tầng:** 1ST, 2ND, 3RD, 4TH…; hầm BM; mái RF.
 
 ## 2. Dải số
 
@@ -57,7 +62,7 @@ Bản in để họp: `HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` (3 tờ A3, scri
 | Tag | Chứa gì |
 |---|---|
 | 010 - 1ST | component chứa nguyên tầng 1 |
-| 011 - 1ST ceiling | trần hoàn thiện |
+| 011 - 1ST ceiling | trần hoàn thiện (5D+: A. FINISHING CEILING) |
 | 012 - 1ST ceiling frame / bar top | khung trần; chỉ đặt "bar top" khi công trình có bar hoặc trần giật xuống |
 | 015 - 1ST wall | tường |
 | 016 - 1ST wall finished | lớp hoàn thiện tường |
@@ -88,7 +93,7 @@ Tầng khác cộng 10: `020 - 2ND`, `021 - 2ND ceiling` … `029 - 2ND floor`; 
 | 164 - 2D window | ký hiệu cửa sổ 2D trên mặt bằng |
 | 170 - MECHANICAL | cơ, điện lạnh: máy lạnh, cục nóng, quạt hút… |
 | 180 - ELECTRICAL | điện (cả cụm) |
-| 181 - Lighting | đèn |
+| 181 - Lighting | đèn; loại đèn là tag con 181.x trong folder "181 - Lighting" |
 | 182 - Socket | ổ cắm |
 | 183 - Switch | công tắc |
 | 190 - PLUMBING | nước (cấp, thoát, thiết bị vệ sinh) |
@@ -99,6 +104,7 @@ Tag con 184–189 (điện) chỉ tạo khi công trình cần.
 
 | Tag / dải | Dùng cho |
 |---|---|
+| 203 - Cote layout | cao độ (cote) trên layout |
 | 201 - Axis | trục đề xuất của HOT, mỗi tầng một group "TRUC DE XUAT - <tầng>", chỉ hiện ở scene mặt bằng tầng đó |
 | 210 - SPACE | khối phòng: tên + diện tích; dùng chung mã phòng tiếng Anh 2 chữ (LR, KD, BR…) với mã nội thất |
 | 300–399 | kết cấu |
@@ -108,7 +114,7 @@ Tag con 184–189 (điện) chỉ tạo khi công trình cần.
 
 | Tag | Chứa gì |
 |---|---|
-| 900 - GRID CHUNG | lưới chung |
+| 900 - GRID | lưới chung |
 | 915 - GRID 1500 | lưới 1500 mm |
 | 930 - GRID 3000 | lưới 3000 mm |
 | 960 - GRID 600 | lưới 600 mm |
@@ -117,6 +123,7 @@ Tag con 184–189 (điện) chỉ tạo khi công trình cần.
 | 991 - NOTES | dim và ghi chú |
 | 992 - FLYCAM | map 2D chụp bằng flycam |
 | 993 - BLENDER | địa hình xuất từ Blender |
+| 994 - RANH DAT | ranh đất |
 | 995 - HUMAN | người |
 | 998 - VEHICLES | xe |
 | 999 - PLANTS | cây |
@@ -141,6 +148,7 @@ Khai trong cài đặt 5D+ (sheet Classification), **không đổi tên tag tron
 | 210 | A. SPACE | khối phòng: tên + diện tích |
 | 170 · 180 · 190 | chưa ghép | tra danh sách cơ điện của 5D+ |
 | 900 | !grid | lưới trục 5D+ (dấu ! = tag hệ thống) |
+| 994 | 2. PROPERTY BOUNDARY | ranh đất |
 | 995 · 998 · 999 | 1. HUMAN · VEHICLE · VEGETATION | người · xe · cây |
 | 000, 004–008, 0X1–0X9 còn lại, 99x | — | 5D+ không đọc, chỉ dùng để xem |
 
