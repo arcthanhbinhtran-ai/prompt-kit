@@ -98,6 +98,27 @@ công việc tương ứng — không phải copy-paste prompt nữa.
 
 Cập nhật về sau: `git pull` ở repo, hoặc chạy lại lệnh marketplace để lấy bản mới.
 
+## Agent (thợ chuyên việc)
+
+Ngoài skill, plugin có 2 agent – Claude giao việc cho agent, agent làm xong báo lại ngắn:
+
+| Agent | Làm gì | Chạy ở |
+|---|---|---|
+| `tho-sketchup` | Bước 1–5 quy trình hồ sơ HOT: kiểm tra model, dọn tag, cửa 2D, lát cắt, xuất ảnh | Máy có SketchUp đang mở + SU MCP Bridge |
+| `kiem-duyet-ho-so` | Soát 6 vòng độc lập, kết luận ĐẠT / KHÔNG ĐẠT, chỉ lỗi trả về đâu. Chỉ đọc, không sửa | Máy nào cũng được (cloud) |
+
+File: `plugins/prompt-kit/agents/*.md` (viết tay, script build **không** đụng tới).
+Gọi: "nhờ tho-sketchup dọn tag file này", "cho kiem-duyet-ho-so soát bản v21".
+
+Script đi kèm: `plugins/prompt-kit/scripts/kiem_pdf.py` – soát máy PDF trước khi soát bằng mắt
+(khổ tờ, font, mã tờ, ô tỷ lệ, bookmark, ảnh nặng, **trang nào đổi so với bản trước**) để đỡ tốn token.
+Cần `pip install pymupdf`.
+
+```
+python kiem_pdf.py HOSO_v21.pdf --so-voi HOSO_v20.pdf
+python kiem_pdf.py HOSO_v21.pdf --anh 3,7 --ra _soat --vung 10,240,410,290
+```
+
 ## Khi sửa prompt bằng tay (không qua web)
 
 ```bash
