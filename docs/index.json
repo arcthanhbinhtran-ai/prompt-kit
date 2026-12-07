@@ -84,7 +84,7 @@
       "file": "kiem-tra-ho-so.md",
       "name": "kiem-tra-ho-so",
       "title": "Kiểm tra hồ sơ trước khi giao (ĐẠT / KHÔNG ĐẠT)",
-      "description": "Dùng trước khi giao bất kỳ bộ bản vẽ, PDF hồ sơ hay file CAD/Rhino nào, hoặc khi người dùng nói \"kiểm tra hồ sơ\", \"soát bản vẽ\", \"check PDF\". Soát đủ bản vẽ theo giai đoạn, tỷ lệ, khung tên, font, ghi chú, kích thước, bookmark, rồi kết luận ĐẠT hoặc KHÔNG ĐẠT.",
+      "description": "Dùng trước khi giao bất kỳ bộ bản vẽ, PDF hồ sơ hay file CAD/Rhino/SketchUp/LayOut nào, hoặc khi người dùng nói \"kiểm tra hồ sơ\", \"soát bản vẽ\", \"check PDF\". Soát 6 vòng (đủ bản vẽ, khung tên, tỷ lệ, chữ – nét, kích thước – ghi chú, file giao) rồi kết luận ĐẠT hoặc KHÔNG ĐẠT.",
       "tags": [
         "kiem-tra",
         "ban-ve",
@@ -103,7 +103,7 @@
       "file": "pdf-bookmark.md",
       "name": "pdf-bookmark",
       "title": "Tạo bookmark cho hồ sơ bản vẽ PDF",
-      "description": "Dùng khi cần tạo, đặt lại hoặc đổi tên bookmark cho file PDF hồ sơ bản vẽ nhiều trang (kiến trúc, cảnh quan, MEP, hạ tầng).",
+      "description": "Dùng khi cần tạo, đặt lại hoặc đổi tên bookmark cho file PDF hồ sơ bản vẽ nhiều trang (kiến trúc, cảnh quan, MEP, hạ tầng), hoặc khi người dùng nói \"làm bookmark\", \"đặt bookmark\", \"mục lục PDF\", \"PDF thiếu bookmark\".",
       "tags": [
         "pdf",
         "ban-ve",

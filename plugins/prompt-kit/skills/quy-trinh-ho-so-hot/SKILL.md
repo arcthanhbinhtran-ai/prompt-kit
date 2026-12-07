@@ -68,10 +68,9 @@ Bộ script đầy đủ (xuất ảnh Ruby, ghép tờ Python, danh mục Excel
 - Dữ liệu công trình **không đưa lên repo này** (repo công khai).
 
 ## 6. Gửi file tiết kiệm token
-Đã có lần chỉ riêng việc gửi file đã ngốn sạch token, vì gửi qua connector Google Drive (connector bắt Claude đọc cả nội dung file).
-- Máy có Drive for Desktop (ổ G:): **chép thẳng bằng lệnh** (`Copy-Item` / script `gui_drive.ps1` trong bộ script). File không đi qua Claude nên gần như không tốn token.
+Chép file lên Drive theo skill **chep-file-drive** (chép thẳng vào ổ Drive for Desktop, không dùng connector Drive). Riêng HOT:
 - Bản khác đang nằm ở thư mục đích thì chuyển vào `_cu`, không xoá. Kiểm tra bằng dung lượng file, **không mở PDF ra xem lại**.
-- Không dùng connector Drive để gửi file. Chỉ khi máy không có Drive for Desktop mới dùng, và chỉ cho file nhỏ (Excel, ảnh); PDF lớn thì nhờ người dùng tự kéo vào Drive.
+- Có sẵn script `gui_drive.ps1` trong bộ script.
 - Trước khi gửi: PDF đã nhẹ (mục 1); khi soát chỉ mở những tờ có thay đổi.
 
 ## Chỗ cần hỏi người dùng

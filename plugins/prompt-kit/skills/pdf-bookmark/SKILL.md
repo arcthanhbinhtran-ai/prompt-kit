@@ -1,6 +1,6 @@
 ---
 name: pdf-bookmark
-description: Dùng khi cần tạo, đặt lại hoặc đổi tên bookmark cho file PDF hồ sơ bản vẽ nhiều trang (kiến trúc, cảnh quan, MEP, hạ tầng).
+description: Dùng khi cần tạo, đặt lại hoặc đổi tên bookmark cho file PDF hồ sơ bản vẽ nhiều trang (kiến trúc, cảnh quan, MEP, hạ tầng), hoặc khi người dùng nói "làm bookmark", "đặt bookmark", "mục lục PDF", "PDF thiếu bookmark".
 ---
 
 # Hướng dẫn tạo bookmark cho hồ sơ bản vẽ PDF
@@ -41,7 +41,8 @@ Quy ước:
 
 ## 3. Cấu trúc cây
 
-Hai cấp là đủ:
+Mặc định hai cấp là đủ. Quy chuẩn riêng của đơn vị được dùng nhiều cấp hơn và ưu tiên hơn mục này
+(VD hồ sơ HOT: Phần › Tầng › Phòng › Món › Tờ, theo skill quy-trinh-ho-so-hot).
 
 ```
 01 | BÌA                       (cấp 0, không có con)
