@@ -1,6 +1,6 @@
 ---
 title: Kiểm tra hồ sơ trước khi giao (ĐẠT / KHÔNG ĐẠT)
-description: Dùng trước khi giao bất kỳ bộ bản vẽ, PDF hồ sơ hay file CAD/Rhino nào, hoặc khi người dùng nói "kiểm tra hồ sơ", "soát bản vẽ", "check PDF". Soát đủ bản vẽ theo giai đoạn, tỷ lệ, khung tên, font, ghi chú, kích thước, bookmark, rồi kết luận ĐẠT hoặc KHÔNG ĐẠT.
+description: Dùng trước khi giao bất kỳ bộ bản vẽ, PDF hồ sơ hay file CAD/Rhino/SketchUp/LayOut nào, hoặc khi người dùng nói "kiểm tra hồ sơ", "soát bản vẽ", "check PDF". Soát 6 vòng (đủ bản vẽ, khung tên, tỷ lệ, chữ – nét, kích thước – ghi chú, file giao) rồi kết luận ĐẠT hoặc KHÔNG ĐẠT.
 tags: [kiem-tra, ban-ve, pdf, cad, quy-chuan]
 skill: true
 ---
@@ -30,14 +30,12 @@ Làm lần lượt. Vòng nào KHÔNG ĐẠT thì ghi lỗi và vẫn soát ti�
 - Tỷ lệ là tỷ lệ chuẩn, nhỏ nhất vừa tờ; ghi tỷ lệ trên hình khớp với tỷ lệ thật.
 - Tờ không bị trống lớn, không có hình tràn ra ngoài khung.
 
-**4. Chữ, font, nét**
-- Chỉ UTM Avo / Arial / Helvetica, không lỗi dấu tiếng Việt (ô vuông, chữ rời dấu).
-- Cỡ chữ đúng bảng trong quy chuẩn.
-- Trục nét gạch chấm; không nét chồng, không vật thể lạc ngoài tờ.
+**4. Chữ, font, nét** — theo quy-chuan-ho-so mục 1 và 5
+- Font và cỡ chữ đúng quy chuẩn; không lỗi dấu tiếng Việt (ô vuông, chữ rời dấu).
+- Nét đúng quy chuẩn; không vật thể lạc ngoài tờ.
 
-**5. Kích thước và ghi chú**
-- Kích thước đầu tick, số tròn, số trong chi tiết phóng to ra số thật.
-- Ghi chú: leader song song, không cắt nhau, không cắt chữ.
+**5. Kích thước và ghi chú** — theo quy-chuan-ho-so mục 2, 6 và 7
+- Kích thước, số liệu, ghi chú đúng quy chuẩn; số trong chi tiết phóng to ra số thật; leader không cắt chữ.
 - Số liệu đồng bộ giữa mặt bằng, mặt đứng, mặt cắt, chi tiết.
 
 **6. File giao**
