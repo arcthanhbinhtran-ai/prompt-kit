@@ -1,7 +1,7 @@
 # encoding: utf-8
 import sys, os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import mk_pdf as M, pymupdf as fitz
-M.SUBLINE='QUY ĐỊNH NỘI BỘ HOT - BẢN 4.5 (07/12/2026) - ĐÃ HỌP CHỐT'
+M.SUBLINE='QUY ĐỊNH NỘI BỘ HOT - BẢN 4.6 (08/12/2026) - ĐÃ HỌP CHỐT'
 txt=M.txt; G=M.G; GR=M.GR
 HD=(0.87,0.89,0.85)
 def table(pg,x,y,cw,rows,sz=9,rh=None,hdr=True):
@@ -39,7 +39,7 @@ def page(n,code,small,big):
 pg=page(1,'HOT-QT-TAG-01','TAG - NGUYÊN TẮC, 000-019','NGUYÊN TẮC - 000-019')
 y=h(pg,50,62,'1. NGUYÊN TẮC CHUNG')
 y=bullets(pg,50,y,[('Tag gắn cho group / component.','Mặt và cạnh luôn để Untagged (Layer0).'),
- ('Lồng bằng component:','010 gán cho 1 component chứa nguyên tầng 1, bên trong có nhiều tag khác. Tường cũng vậy: tường bên trong là WALL, nhưng group tường có thể nằm ở tag FRONT để tắt cả mặt tiền.'),
+ ('Lồng bằng component:','010 gán cho 1 component chứa nguyên tầng 1, bên trong có nhiều tag khác. Tường: cả tường của một tầng gom 1 group ở tag tường tầng (015, 025…); từng bức bên trong là group riêng, gắn tag hướng 004-008.'),
  ('Bóc lớp:','tắt tag thì phần phía trên tắt đi để lớp bên dưới lộ dần ra. VD tắt 101 (hoàn thiện mái) thì thấy 102 (khung mái).'),
  ('Tag trông như trùng','nhưng khi kết hợp với component sẽ hợp lý: một vật hiện khi mọi tag chứa nó đều bật.'),
  ('Tag không có số là lỗi','(tag CAD, thư viện, tạm): gom về tag có số hoặc xoá. Tag do plugin tự sinh (VD thư mục tag của plugin cửa) gộp về Untagged. Trừ folder REF (tag vật liệu "1. …") và tag 5D+.'),
@@ -57,11 +57,11 @@ y=bullets(pg,50,y,[('VIẾT HOA:','000-009, số tròn (010, 150, 160…), 900 t
  ('Bản gốc:','Excel "HOT - QUY TAC TAG SKETCHUP.xlsx" trên repo prompt-kit (có sheet KIEM TRA tag model).')],520,8.8)
 x2=640; y=h(pg,x2,62,'4. DẢI 000-009')
 y=table(pg,x2,y,[130,350],[('Tag','Chứa gì'),('000 - AROUND','bao cảnh xung quanh khu đất, hiện trạng'),('000B - AROUND B','bao cảnh lớp 2 (xa hơn)'),('001 - GROUND','địa hình, nền đất'),
- ('002 - COLUMNS','cột'),('003 - BEAMS','dầm'),('004 - LEFT','mảng tường hướng trái'),('005 - RIGHT','mảng tường hướng phải'),('006 - FRONT','mảng tường hướng trước (tắt cả mặt tiền)'),
- ('007 - BACK','mảng tường hướng sau'),('008 - MID','tường giữa, tắt khi xem nội thất'),('009 - STAIR / ELEVATOR','cầu thang, thang máy'),('009B - BASEMENT','tầng hầm')],8.5,19)
+ ('002 - COLUMNS','cột'),('003 - BEAMS','dầm'),('004 - LEFT','tường mặt trái'),('005 - RIGHT','tường mặt phải'),('006 - FRONT','chỉ tường mặt tiền (tắt để mở mặt tiền)'),
+ ('007 - BACK','tường mặt sau'),('008 - MID','tường không thuộc 4 mặt kia (tường trong nhà)'),('009 - STAIR / ELEVATOR','cầu thang, thang máy'),('009B - BASEMENT','tầng hầm')],8.5,19)
 y=h(pg,x2,y+18,'5. MẪU MỘT TẦNG: 010-019 (TẦNG 1)')
 y=table(pg,x2,y,[190,290],[('Tag','Chứa gì'),('010 - 1ST','component chứa nguyên tầng 1'),('011 - 1ST ceiling','trần hoàn thiện'),
- ('012 - 1ST ceiling frame / bar top','khung trần; công trình có bar hoặc trần giật xuống mới đặt bar top'),('015 - 1ST wall','tường'),
+ ('012 - 1ST ceiling frame / bar top','khung trần; công trình có bar hoặc trần giật xuống mới đặt bar top'),('015 - 1ST wall','1 group chứa cả tường tầng 1; từng bức bên trong gắn 004-008'),
  ('016 - 1ST wall finished','lớp hoàn thiện tường'),('017 - 1ST wall frame','khung tường'),('018 - 1ST floor finished','lớp hoàn thiện sàn'),('019 - 1ST floor','sàn thô')],8.5,19)
 txt(pg,x2,y+16,'Tầng khác cộng 10: 020 - 2ND, 021 - 2ND ceiling … 029 - 2ND floor; 030 - 3RD …','arb',8.5)
 # ================= TRANG 2
@@ -93,7 +93,7 @@ y=bullets(pg,x2,y,[('Vị trí:','trục đặt tại mặt ngoài tường bao;
  ('Đánh số:','phương dài dùng số 1, 2, 3…; phương ngắn dùng chữ A, B, C… (bỏ I, O). Đầu trục tròn ở hai đầu, nét gạch chấm.'),
  ('Khoảng cách tròn số','(VD 3000 / 6000). Tường lệch vài mm thì dời trục về lưới tròn, giữ nguyên tường.'),
  ('Trong model:','trục đề xuất trên tag 201, mỗi tầng một group "TRUC DE XUAT - <tầng>", chỉ hiện ở scene mặt bằng tầng đó.')],520,9)
-y=h(pg,x2,y+8,'11. ĐÃ CHỐT (04-07/12/2026)')
+y=h(pg,x2,y+8,'11. ĐÃ CHỐT (04-08/12/2026)')
 for i,s_ in enumerate(['Bỏ 110-112, 114-115, 130-131 và 901.','Hiện trạng dùng 000 AROUND.','Bản 4.4: tag 000-099, 100-152 và từ 900 trở đi luôn có trong file, không được xoá dù rỗng. Số ngoài danh sách (013, 014, 154…) thì không tạo.',
  'Dải 99x: 990 HIDE · 991 NOTES (dim, ghi chú) · 992 FLYCAM · 993 BLENDER · 995 HUMAN · 998 VEHICLES · 999 PLANTS.','Mã phòng tiếng Anh 2 chữ dùng chung cho 210 SPACE và mã nội thất.','Trục đề xuất dùng tag 201.','Bản 4.3: mỗi tầng gom hết cửa vào 1 component "1ST DOOR WINDOW"… ở tag 160; cửa bên trong giữ 161 / 163.',
  'Folder tag: REF (vật liệu "1. …") · 170 - LIGHTING (đèn 170.x) · 5D+ (đề xuất). Bản 4.5: tag plugin tự sinh gộp về Untagged.',
@@ -103,6 +103,7 @@ for i,s_ in enumerate(['Bỏ 110-112, 114-115, 130-131 và 901.','Hiện trạng
  'Bản 4.5: mái tách theo tầng - xương mái tầng 1 ở 102 - Roof frame; thanh mái tầng trên tính khung chính.',
  'Bản 4.5: móng 300-319, đà kiềng 313, dầm bê tông 003 là kết cấu; đá / gạch ốp chân nhà là kiến trúc.',
  'Bản 4.5: Text, Dimension trong model để ở 991 - NOTES; đèn ở 170, không đặt ở 160 hay 181.',
+ 'Bản 4.6: tường mỗi tầng gom 1 group ở 0X5; từng bức là group riêng gắn 004-008. FRONT chỉ là tường mặt tiền, MID là tường không thuộc 4 mặt kia.',
  'So tên tag không phân biệt hoa thường: đổi / xoá tag cũ có thể làm mất tag mới trùng tên.']):
     txt(pg,x2,y,f'{i+1}.','arb',9); txt(pg,x2+16,y,s_,'ar',8.5,maxw=520,minsz=6); y+=16
 doc.set_toc([[1,'HOT-QT-TAG-01 Nguyên tắc - 000-019',1],[1,'HOT-QT-TAG-02 100-199 - 200-599 - 900-999',2],[1,'HOT-QT-TAG-03 5D+ - trục - đã chốt',3]])
