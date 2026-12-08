@@ -1,7 +1,7 @@
 # encoding: utf-8
 import sys, os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import mk_pdf as M, pymupdf as fitz
-M.SUBLINE='QUY ĐỊNH NỘI BỘ HOT - BẢN 4.4 (05/12/2026) - ĐÃ HỌP CHỐT'
+M.SUBLINE='QUY ĐỊNH NỘI BỘ HOT - BẢN 4.5 (07/12/2026) - ĐÃ HỌP CHỐT'
 txt=M.txt; G=M.G; GR=M.GR
 HD=(0.87,0.89,0.85)
 def table(pg,x,y,cw,rows,sz=9,rh=None,hdr=True):
@@ -42,7 +42,7 @@ y=bullets(pg,50,y,[('Tag gắn cho group / component.','Mặt và cạnh luôn �
  ('Lồng bằng component:','010 gán cho 1 component chứa nguyên tầng 1, bên trong có nhiều tag khác. Tường cũng vậy: tường bên trong là WALL, nhưng group tường có thể nằm ở tag FRONT để tắt cả mặt tiền.'),
  ('Bóc lớp:','tắt tag thì phần phía trên tắt đi để lớp bên dưới lộ dần ra. VD tắt 101 (hoàn thiện mái) thì thấy 102 (khung mái).'),
  ('Tag trông như trùng','nhưng khi kết hợp với component sẽ hợp lý: một vật hiện khi mọi tag chứa nó đều bật.'),
- ('Tag không có số là lỗi','(tag CAD, thư viện, tạm): gom về tag có số hoặc xoá. Trừ folder REF (tag vật liệu "1. …"), NamO (cửa thư viện), tag 5D+.'),
+ ('Tag không có số là lỗi','(tag CAD, thư viện, tạm): gom về tag có số hoặc xoá. Tag do plugin tự sinh (VD thư mục tag của plugin cửa) gộp về Untagged. Trừ folder REF (tag vật liệu "1. …") và tag 5D+.'),
  ('Tag luôn có, không được xoá:','toàn bộ 000-099 (tầng có trong công trình thì đủ 0X0-0X9), 100-152, từ 900 trở đi; thêm 160, 162, 164. Dải khác chưa dùng thì không tạo.'),
  ('Cửa đi / cửa sổ:','bậu cách sàn > 150 mm là cửa sổ (163), còn lại cửa đi (161). Tên component cửa không ghi "Vẽ tay".')],520,8.8)
 y=h(pg,50,y+4,'2. DẢI SỐ')
@@ -70,11 +70,11 @@ y=h(pg,50,62,'6. DẢI 100-199')
 rows=[('Tag','Chứa gì','Trạng thái'),('100 - ROOF','mái (cả cụm)','đã có'),('101 - Roof finished','lớp hoàn thiện mái','chốt'),('102 - Roof frame','khung mái, thấy khi tắt 101','chốt'),
  ('103 - Sub beam','dầm phụ','chốt'),('104 - Main beam','dầm chính','chốt'),('150 - FURNITURE','nội thất','đã có'),('151 - Closed','cánh cửa, cánh tủ đóng','chốt'),('152 - Open','cánh cửa, cánh tủ mở','chốt'),
  ('153 - Accessories','nệm, gối - đồ mua, không đóng sản xuất','chốt'),('155 - Curtain','rèm','chốt'),('160 - DOOR WINDOW','component "<TẦNG> DOOR WINDOW": gom hết cửa 1 tầng','chốt'),('161 - Door','cửa đi (5D+: A. DOOR)','chốt'),('162 - 2D door','ký hiệu cửa đi 2D trên MB - luôn tạo','chốt'),('163 - Window','cửa sổ, vách kính (5D+: A. WINDOW)','chốt'),('164 - 2D window','ký hiệu cửa sổ 2D trên MB - luôn tạo','chốt'),
- ('170 - LIGHTING','đèn; loại đèn là tag con 170.x','chốt'),('180 - MEP','cơ điện (cả cụm)','chốt'),('181 · 182 · 183','Mechanical 1 · 2 · 3: máy lạnh, quạt hút…','tên tạm'),('184 · 185 · 186','Electrical 1 · 2 · 3: ổ cắm, công tắc…','tên tạm'),('187 · 188 · 189','Plumbing 1 · 2 · 3: cấp, thoát, TB vệ sinh','tên tạm')]
-NOTE_184='181-189 nằm trong 180 - MEP, tên tạm - đặt lại theo công trình, chỉ tạo khi cần.'
+ ('170 - LIGHTING','đèn; mỗi loại đèn 1 tag con 170.x, không gộp','chốt'),('180 - MEP','cơ điện (cả cụm)','chốt'),('181 · 182 · 183','Mechanical 1 · 2 · 3: máy lạnh, quạt hút…','tên tạm'),('184 · 185 · 186','Electrical: VD 184 Switch · 185 Socket · 186 CB','tên tạm'),('187 · 188 · 189','Plumbing 1 · 2 · 3: cấp, thoát, TB vệ sinh','tên tạm')]
+NOTE_184='181-189 nằm trong 180 - MEP, tên tạm - đặt lại theo công trình, chỉ tạo khi cần. Mỗi loại thiết bị một tag riêng (công tắc, ổ cắm, CB…), không gộp.'
 y=table(pg,50,y,[175,215,130],rows,8.5,18.5); txt(pg,50,y+16,NOTE_184,'ar',8.5,maxw=520)
 x2=640; y=h(pg,x2,62,'7. DẢI 200-599')
-y=table(pg,x2,y,[90,390],[('Dải','Dùng cho'),('200-299','làm layout'),('201 - Axis','trục đề xuất của HOT, mỗi tầng 1 group'),('203 - Cote layout','cao độ (cote) trên layout'),('210 - SPACE','khối phòng: tên + diện tích; dùng chung mã phòng (LR, KD, BR…)'),('300-399','kết cấu: móng (300-319) · khung thép frame / sub frame (từ 320)'),('321 - 2ND frame','khung thép chính tầng 2 / gác (tầng khác: 311… theo công trình)'),('322 - 2ND sub frame','khung thép phụ tầng 2 / gác'),('500-599','hoàn thiện bề mặt nội thất')],8.5,19.5)
+y=table(pg,x2,y,[150,330],[('Dải','Dùng cho'),('200-299','làm layout'),('201 - Axis','trục đề xuất của HOT, mỗi tầng 1 group'),('203 - Cote layout','cao độ (cote) trên layout'),('210 - SPACE','khối phòng: tên + diện tích; dùng chung mã phòng (LR, KD, BR…)'),('300-399','kết cấu: móng 300-319 (313 đà kiềng) · khung thép từ 320'),('320 - STEEL FRAME','nhóm chứa khung thép; thép chia theo TIẾT DIỆN, không theo tầng'),('321 - Main frame 100x100','khung chính; tiết diện khác thêm 322, 323…'),('331 - Sub frame 50x100','khung phụ; 332 - 45x80 · 333 - 25x50 · 334 - 60x60; khác thêm 335…'),('500-599','hoàn thiện bề mặt nội thất')],8.5,19.5)
 y=h(pg,x2,y+18,'8. DẢI 900-999 (VIẾT HOA)')
 rows=[('Tag','Chứa gì','Trạng thái'),('900 - GRID','lưới chung','đã có'),('915 - GRID 1500','lưới 1500 mm','đã có'),
  ('930 - GRID 3000','lưới 3000 mm','đã có'),('960 - GRID 600','lưới 600 mm','đã có'),('975 - GRID 750','lưới 750 mm','đã có'),('990 - HIDE','ẩn tạm','chốt'),('991 - NOTES','dim và ghi chú','chốt'),('992 - FLYCAM','map 2D chụp bằng flycam','chốt'),('993 - BLENDER','địa hình xuất từ Blender','chốt'),('994 - RANH DAT','ranh đất','chốt'),('995 - HUMAN','người','đã có'),('998 - VEHICLES','xe','đã có'),('999 - PLANTS','cây','đã có')]
@@ -93,13 +93,18 @@ y=bullets(pg,x2,y,[('Vị trí:','trục đặt tại mặt ngoài tường bao;
  ('Đánh số:','phương dài dùng số 1, 2, 3…; phương ngắn dùng chữ A, B, C… (bỏ I, O). Đầu trục tròn ở hai đầu, nét gạch chấm.'),
  ('Khoảng cách tròn số','(VD 3000 / 6000). Tường lệch vài mm thì dời trục về lưới tròn, giữ nguyên tường.'),
  ('Trong model:','trục đề xuất trên tag 201, mỗi tầng một group "TRUC DE XUAT - <tầng>", chỉ hiện ở scene mặt bằng tầng đó.')],520,9)
-y=h(pg,x2,y+8,'11. ĐÃ CHỐT (HỌP 04-05/12/2026)')
+y=h(pg,x2,y+8,'11. ĐÃ CHỐT (04-07/12/2026)')
 for i,s_ in enumerate(['Bỏ 110-112, 114-115, 130-131 và 901.','Hiện trạng dùng 000 AROUND.','Bản 4.4: tag 000-099, 100-152 và từ 900 trở đi luôn có trong file, không được xoá dù rỗng. Số ngoài danh sách (013, 014, 154…) thì không tạo.',
  'Dải 99x: 990 HIDE · 991 NOTES (dim, ghi chú) · 992 FLYCAM · 993 BLENDER · 995 HUMAN · 998 VEHICLES · 999 PLANTS.','Mã phòng tiếng Anh 2 chữ dùng chung cho 210 SPACE và mã nội thất.','Trục đề xuất dùng tag 201.','Bản 4.3: mỗi tầng gom hết cửa vào 1 component "1ST DOOR WINDOW"… ở tag 160; cửa bên trong giữ 161 / 163.',
- 'Folder tag: REF (vật liệu "1. …") · NamO (cửa thư viện) · 170 - LIGHTING (đèn 170.x) · 5D+ (đề xuất).',
+ 'Folder tag: REF (vật liệu "1. …") · 170 - LIGHTING (đèn 170.x) · 5D+ (đề xuất). Bản 4.5: tag plugin tự sinh gộp về Untagged.',
  'Cơ điện (05/12): 170 LIGHTING · 180 MEP gồm Mechanical / Electrical / Plumbing 181-189.',
- '900 - GRID · 203 - Cote layout · 994 - RANH DAT.','Bản 4.3: frame, sub frame kết cấu đặt ở dải sau 300 (VD 321 - 2ND frame, 322 - 2ND sub frame), không dùng số 0X8 / 0X9.','Bản 4.3: tag 162 / 164 luôn tạo sẵn - plugin HOT "oh my everything" sẽ vẽ cửa 2D vào đó.']):
-    txt(pg,x2,y,f'{i+1}.','arb',9); txt(pg,x2+16,y,s_,'ar',9,maxw=500); y+=16.5
+ '900 - GRID · 203 - Cote layout · 994 - RANH DAT.','Bản 4.3: frame, sub frame kết cấu đặt ở dải sau 300, không dùng số 0X8 / 0X9.','Bản 4.3: tag 162 / 164 luôn tạo sẵn - plugin HOT "oh my everything" sẽ vẽ cửa 2D vào đó.',
+ 'Bản 4.5: khung thép chia theo tiết diện (320 / 321 / 331-334), tag gắn ở từng thanh; không để thanh thép Untagged.',
+ 'Bản 4.5: mái tách theo tầng - xương mái tầng 1 ở 102 - Roof frame; thanh mái tầng trên tính khung chính.',
+ 'Bản 4.5: móng 300-319, đà kiềng 313, dầm bê tông 003 là kết cấu; đá / gạch ốp chân nhà là kiến trúc.',
+ 'Bản 4.5: Text, Dimension trong model để ở 991 - NOTES; đèn ở 170, không đặt ở 160 hay 181.',
+ 'So tên tag không phân biệt hoa thường: đổi / xoá tag cũ có thể làm mất tag mới trùng tên.']):
+    txt(pg,x2,y,f'{i+1}.','arb',9); txt(pg,x2+16,y,s_,'ar',8.5,maxw=520,minsz=6); y+=16
 doc.set_toc([[1,'HOT-QT-TAG-01 Nguyên tắc - 000-019',1],[1,'HOT-QT-TAG-02 100-199 - 200-599 - 900-999',2],[1,'HOT-QT-TAG-03 5D+ - trục - đã chốt',3]])
 out=os.path.join(HERE,'..','HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf')
 doc.save(out,garbage=3,deflate=True); print('ok')
