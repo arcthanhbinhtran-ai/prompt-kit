@@ -1,4 +1,4 @@
-# Quy tắc tag SketchUp HOT – bản 4.6 (08/12/2026)
+# Quy tắc tag SketchUp HOT – bản 4.7 (11/12/2026)
 
 Bản gốc của quy tắc tag. Bản dạng prompt / skill: `prompts/quy-tac-tag-hot.md`.
 
@@ -22,6 +22,7 @@ Bản gốc của quy tắc tag. Bản dạng prompt / skill: `prompts/quy-tac-t
 - Không sửa tay trên bản Drive; sửa ở đây rồi chép lên.
 
 ## Lịch sử
+- **4.7** (11/12/2026) – tầng `0X0` chia 3 phần (4 nếu phức tạp): kết cấu `300 - STRUCTURE` (tag chung cả file, mỗi tầng 1 component; sàn bê tông vẫn `0X9` theo tầng) · tường + cửa `0X5` (mỗi hướng 1 group `004`–`008` chứa cả tường lẫn cửa; cửa không gom vào 160 nữa) · hoàn thiện + nội thất `0X4` (`014 - 1ST finished`, sàn hoàn thiện `0X8`). Tag mới `154 - 2D furniture`, `156 - 2D sanitary`. Tờ in quy trình dọn model: `HOT - QUY TRINH DON MODEL SU - A3 (ban 4 - 11-12).pdf`.
 - **4.6** (08/12/2026) – tường mỗi tầng gom 1 group ở tag tường tầng `0X5`; từng bức là group riêng gắn `004`–`008`; `006 FRONT` chỉ là tường mặt tiền, `008 MID` là tường không thuộc 4 mặt kia. Bỏ câu cũ "group tường nằm ở FRONT". PDF họp đã lên 4.6; **Excel chưa nâng** (vẫn 4.4).
 - **4.5** – khung thép chia theo tiết diện (320 nhóm · 321 khung chính 100x100 · 331–334 khung phụ), gắn tag từng thanh, thép Untagged phải gắn; mái tầng 1 ở 102, mái tầng trên tính khung chính; bê tông (móng 300–319, đà kiềng 313, dầm 003) thuộc kết cấu; Text / Dim ở 991; tag plugin gộp về Untagged; đèn ở 170. Script mẫu trong `sketchup/`. PDF họp đã nâng lên 4.5 (08/12/2026); **Excel chưa nâng** (vẫn 4.4).
 - **4.4** – tag 000–099, 100–152 và từ 900 trở đi luôn có trong file, không được xoá dù rỗng; thêm 160, 162, 164.
