@@ -36,6 +36,8 @@ Nếu bước 2 khác file này, làm theo bước 2 và **không** sửa file n
 
 - Kích thước, khoảng cách, kích thước khung **dùng số tròn**: 15, 20, 25, 30, 40, 50…
   Không dùng số lẻ kiểu 16, 17, 483 trừ khi là số đo thật của hiện trạng.
+- **Độ dốc** ghi số tròn dạng `i = 50%`, không ghi góc lẻ (26,6°). Mũi tên dốc chỉ **từ cao xuống thấp**,
+  đầu mũi tên ở phía thấp; không ghi chữ "dốc lên / dốc xuống".
 
 ## 3. Tỷ lệ và tờ
 
@@ -70,6 +72,15 @@ Nếu bước 2 khác file này, làm theo bước 2 và **không** sửa file n
 - Dùng **đối tượng leader thật** của CAD, chữ nằm trên đường leader.
 - Các leader **song song** với nhau. Nếu kéo hết về một phía mà bị cắt nhau thì kéo một số
   sang phía bên kia.
+- Nhãn (tên phòng, mã cửa, thiết bị, công tắc) **không đè lên nhau, lên chữ hay nét tường**;
+  chỗ chật thì dời nhãn ra và kéo leader mảnh về vật thể.
+- Nhãn tên phòng **chỉ đặt ở tờ cần** (mặt bằng kiến trúc, nội thất); tờ chuyên ngành (chiếu sáng,
+  kết cấu, MEP…) không bắt buộc, chỉ giữ khi giúp đọc.
+
+## 7b. Bảng thống kê giao đi (Excel)
+
+- **Tô vàng** các ô bên nhận cần điền (thương hiệu, giá…); các ô khác để trắng.
+- **Không để ghi chú nội bộ** (ghi chú cho người vẽ, "theo model", "VỊ TRÍ / TAG"…) trong bản gửi chủ đầu tư.
 
 ## 8. Khung tên
 

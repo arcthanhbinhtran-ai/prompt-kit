@@ -38,11 +38,16 @@ Làm lần lượt. Vòng nào KHÔNG ĐẠT thì ghi lỗi và vẫn soát ti�
 **5. Kích thước và ghi chú**
 - Kích thước đầu tick, số tròn, số trong chi tiết phóng to ra số thật.
 - Ghi chú: leader song song, không cắt nhau, không cắt chữ.
+- Nhãn không đè nhau / đè chữ / đè nét tường (soát tự động: lấy khung chữ từng trang PDF, tìm cặp giao nhau).
+- Nhãn tên phòng chỉ ở tờ cần; độ dốc ghi `i = NN%`, mũi tên từ cao xuống thấp, không có chữ "dốc lên".
+- Không còn nét đứt / nét lẻ giả do xuất vector (mái, mặt đứng) – so với ảnh raster cùng tờ.
+- Chính tả tiếng Anh trong tên tag, chú thích (finish / finished…).
 - Số liệu đồng bộ giữa mặt bằng, mặt đứng, mặt cắt, chi tiết.
 
 **6. File giao**
 - PDF: số trang đúng, mọi trang có bookmark (theo skill pdf-bookmark), mở được.
-- File gốc (.dwg/.3dm/.skp) đã lưu — kiểm tra giờ sửa file.
+- File gốc (.dwg/.3dm/.skp) đã lưu — kiểm tra giờ sửa file. Giờ sửa .skp phải **sau** lần sửa model cuối; nếu trước thì bản giao thiếu thay đổi.
+- Excel thống kê: ô cần điền tô vàng, không còn ghi chú nội bộ.
 - File mới nhất đặt đúng chỗ dễ thấy, bản cũ đã vào thư mục lưu trữ.
 
 ## Cách soát PDF
