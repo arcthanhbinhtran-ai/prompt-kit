@@ -7,11 +7,12 @@ Bản gốc của quy tắc tag. Bản dạng prompt / skill: `prompts/quy-tac-t
 | `HOT - QUY TAC TAG SKETCHUP.xlsx` | Danh sách tag chuẩn (sheet TAG), dải số, folder, ghép 5D+, sheet KIEM TRA để dán tag của model vào soát |
 | `HOT - QUY TAC TAG SKETCHUP - A3 hop.pdf` | Bản in A3 để họp (3 tờ) |
 | `mk_tag.py` | Script sinh PDF họp |
-| `HOT - CHUAN HOA MODEL TRUOC KHI CHAY HO SO - A3.pdf` | Chuẩn hoá model trước khi chạy hồ sơ – bảng tích cho người dựng và người kiểm (3 tờ A3, bản 3 – 08/12/2026): tờ 1 thông tin dự án, Phần I quy tắc, Phần II công việc dọn file |
-| `HOT - CHUAN HOA MODEL - THONG TIN DU AN + BANG TICH (mau).xlsx` | Excel mẫu: điền sheet THONG TIN (ô vàng), sheet BANG TICH tự nạp theo công trình |
+| `HOT - QUY TRINH DON MODEL SU - A3 (ban 4 - 11-12).pdf` | Quy trình dọn model SketchUp trước khi chạy hồ sơ (bản 4, tag 4.7): tờ 1 cấu trúc tầng + 12 bước, tờ 2 bảng tích DỰNG / KIỂM |
+| `HOT - QUY TRINH DON MODEL SU - BANG TICH (ban 4 - 11-12).xlsx` | Excel bảng tích bản 4: chọn V / X / -, tự đếm và ra KẾT LUẬN |
 | `HOT - QUY TRINH THIET KE - cap nhat 08-12-2026.xlsx` | Quy trình thiết kế HOT phase 0–3 (phase 3 theo danh mục hồ sơ mới) |
 | `mk_quytrinh.py` | Script sinh Excel quy trình |
-| `mk_chuanhoa.py` | Script sinh Excel mẫu + PDF chuẩn hoá (chạy như `mk_tag.py`); thêm tham số là file Excel đã điền thì ra PDF nạp sẵn |
+| `mk_donmodel.py` | Script sinh PDF + Excel dọn model bản 4 (chạy như `mk_tag.py`) |
+| `mk_chuanhoa.py` | Bản 3 (08/12, tag 4.6) – đã thay bằng `mk_donmodel.py`, giữ để tham khảo phần tự nạp thông tin dự án |
 | `sketchup/hot_tag_khung.rb` | Gắn tag khung thép theo tiết diện (4.5) |
 | `sketchup/hot_khung3d.rb` | Phối cảnh tô màu khung chính / phụ để duyệt cách chia |
 | `cap_nhat_xlsx.py` | Script đã dùng để nâng Excel từ 4.2 lên 4.4 (chạy một lần; giữ lại để làm mẫu cho lần sửa sau) |

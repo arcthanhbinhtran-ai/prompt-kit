@@ -262,10 +262,65 @@ def to2():
     print('  day cot phai to 2:', round(y2 + h))
 
 
+# ================================================================= EXCEL BANG TICH (cung noi dung to 2)
+def excel(path):
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    from openpyxl.worksheet.datavalidation import DataValidation
+    from openpyxl.formatting.rule import FormulaRule
+    F0 = 'Arial'; th = Side(style='thin', color='A6A6A6'); BD = Border(left=th, right=th, top=th, bottom=th)
+    DEN = PatternFill('solid', fgColor='262626'); XAM = PatternFill('solid', fgColor='E7E6E6'); VANG = PatternFill('solid', fgColor='FFF2CC')
+
+    def st(c, bold=False, fill=None, color='000000', sz=10, al='left'):
+        c.font = Font(name=F0, bold=bold, size=sz, color=color); c.border = BD
+        c.alignment = Alignment(horizontal=al, vertical='center', wrap_text=True)
+        if fill: c.fill = fill
+    wb = Workbook(); ws = wb.active; ws.title = 'BANG TICH'
+    ws['A1'] = 'BẢNG TÍCH - DỌN MODEL SKETCHUP TRƯỚC KHI CHẠY HỒ SƠ'; ws['A1'].font = Font(name=F0, bold=True, size=14)
+    ws['A2'] = BAN + ' · đi kèm tờ in HOT-QT-DM-01 (cấu trúc tầng + trình tự)'; ws['A2'].font = Font(name=F0, size=9, color='7F7F7F')
+    for r, (a, b) in enumerate((('Công trình', 'File SketchUp'), ('Người dựng', 'Người kiểm')), 3):
+        for k, lab in enumerate((a, b)):
+            c0 = ws.cell(r, 2 + k * 2, lab); st(c0, True, XAM); c1 = ws.cell(r, 3 + k * 2); st(c1, fill=VANG)
+    ws['A6'] = 'Người dựng tích cột DỰNG trước khi giao; người chạy hồ sơ tích cột KIỂM khi nhận.  V = đạt · X = chưa đạt · - = công trình không có.'
+    ws['A6'].font = Font(name=F0, size=9, color='7F7F7F')
+    R0 = 10
+    for k, h in enumerate(('BƯỚC', 'MỤC', 'VIỆC', 'LƯU Ý', 'DỰNG', 'KIỂM')):
+        st(ws.cell(R0 - 1, k + 1, h), True, DEN, 'FFFFFF', 9, 'center')
+    dv = DataValidation(type='list', formula1='"V,X,-"', allow_blank=True); ws.add_data_validation(dv)
+    r = R0
+    for so, muc, items in ROWS:
+        r1 = r
+        for v, l in items:
+            st(ws.cell(r, 3, v), sz=10); st(ws.cell(r, 4, l), sz=8, color='595959')
+            for col in (5, 6): st(ws.cell(r, col), True, al='center', sz=12); dv.add(ws.cell(r, col))
+            ws.row_dimensions[r].height = 21; r += 1
+        ws.cell(r1, 1, so); ws.cell(r1, 2, muc)
+        if r - 1 > r1: ws.merge_cells(start_row=r1, start_column=1, end_row=r - 1, end_column=1); ws.merge_cells(start_row=r1, start_column=2, end_row=r - 1, end_column=2)
+        for rr in range(r1, r):
+            st(ws.cell(rr, 1), True, XAM, sz=11, al='center'); st(ws.cell(rr, 2), True, sz=9)
+    last = r - 1; rg = lambda c: '$%s$%d:$%s$%d' % (c, R0, c, last); n = last - R0 + 1
+    ws['A7'] = ('="Tổng %d việc   ·   DỰNG: đạt "&COUNTIF({e},"V")&", chưa đạt "&COUNTIF({e},"X")&", không có "&COUNTIF({e},"-")'
+                '&"   ·   KIỂM: đạt "&COUNTIF({f},"V")&", chưa đạt "&COUNTIF({f},"X")&", không có "&COUNTIF({f},"-")').replace('%d', str(n)).format(e=rg('E'), f=rg('F'))
+    ws['A8'] = ('="KẾT LUẬN: "&IF(COUNTIF({f},"X")>0,"KHÔNG ĐẠT - còn việc tích X",IF(COUNTIF({f},"V")+COUNTIF({f},"-")={n},"ĐẠT","CHƯA KIỂM XONG"))').format(f=rg('F'), n=n)
+    ws['A7'].font = Font(name=F0, size=10); ws['A8'].font = Font(name=F0, size=12, bold=True)
+    for col in ('E', 'F'):
+        ws.conditional_formatting.add('%s%d:%s%d' % (col, R0, col, last), FormulaRule(formula=['%s%d="X"' % (col, R0)], fill=PatternFill('solid', bgColor='F8CBAD')))
+        ws.conditional_formatting.add('%s%d:%s%d' % (col, R0, col, last), FormulaRule(formula=['%s%d="V"' % (col, R0)], fill=PatternFill('solid', bgColor='C6E0B4')))
+    r = last + 2
+    ws.cell(r, 2, 'GHI CHÚ / CHỖ LỆCH').font = Font(name=F0, bold=True, size=10)
+    for k in range(1, 4): ws.merge_cells(start_row=r + k, start_column=2, end_row=r + k, end_column=6); [st(ws.cell(r + k, c)) for c in range(2, 7)]
+    for col, w in zip('ABCDEF', (7, 16, 62, 40, 9, 9)): ws.column_dimensions[col].width = w
+    ws.freeze_panes = 'A%d' % R0
+    ws.page_setup.orientation = 'portrait'; ws.page_setup.paperSize = 9; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True; ws.print_title_rows = '%d:%d' % (R0 - 1, R0 - 1)
+    wb.save(path)
+
+
 if __name__ == '__main__':
     M.SUBLINE = 'QUY ĐỊNH NỘI BỘ HOT - ' + BAN
     M.doc = fitz.open()
     to1(); to2()
     M.doc.set_toc([[1, 'HOT-QT-DM-01 Cấu trúc tầng + trình tự', 1], [1, 'HOT-QT-DM-02 Bảng tích', 2]])
     M.doc.save(OUT, garbage=3, deflate=True)
+    XL = os.path.join(HERE, '..', 'HOT - QUY TRINH DON MODEL SU - BANG TICH (ban 4 - 11-12).xlsx'); excel(XL); print('ok', os.path.abspath(XL))
     print('ok', os.path.abspath(OUT))
