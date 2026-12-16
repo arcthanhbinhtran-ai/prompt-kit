@@ -1,4 +1,6 @@
 let duan={};
+const chatLink=u=>typeof u==='string'&&/^https:\/\/claude\.ai\//.test(u)?u:null;
+const chatA=(u,t)=>{const A=document.createElement('a');A.className='drive';A.href=u;A.target='_blank';A.rel='noopener';A.textContent=t||'Mở đoạn chat làm việc ↗';return A;};
 // Văn phòng ảo HOT – bản thử 03. Dựa trên mẫu M5 2.5D (Mascot Edition).
 // Dữ liệu LTH lấy từ phiếu thật trong repo prompt-kit/hot-office (16/12/2026). Các dự án khác là dữ liệu mẫu.
 
@@ -150,6 +152,7 @@ function fillList(o,list){list.replaceChildren();const ks=mine(o.id);
   const meta=el('p','tk-m',(o.id==='fri'?'':k.du_an+' · ')+(k.ma_phieu||k.id)+' · '+fmt(k.tao_luc)+(k.han?' · hạn '+k.han:''));
   it.append(head,meta);
   if(k.mo_ta)it.append(el('p','tk-m',k.mo_ta));
+  {const u=chatLink(k.link_chat)||chatLink((duan[k.du_an]||{}).link_chat);if(u)it.append(chatA(u,'Mở đoạn chat ↗'));}
   if(k.cau_hoi&&!k.tra_loi&&db){const q=el('div','tk-q');q.append(el('p',null,'Hỏi: '+k.cau_hoi));const inp=el('input');inp.placeholder='Trả lời của anh';const b=el('button','go','Gửi');b.type='button';b.onclick=async()=>{if(!inp.value.trim())return;b.disabled=true;try{await db.doc('phieu/'+k.id).update({tra_loi:inp.value.trim(),tra_loi_luc:new Date().toISOString()});}catch{b.disabled=false;}};q.append(inp,b);it.append(q);}
   else if(k.cau_hoi)it.append(el('p','tk-m','Hỏi: '+k.cau_hoi+' → '+k.tra_loi));
   if(k.trang_thai==='Chờ sếp duyệt'&&db){const r=el('div','tk-a');const ok=el('button','go','Duyệt');ok.type='button';const no=el('button','back','Trả lại');no.type='button';
@@ -183,6 +186,11 @@ function prjStatus(pr){const d=duan[pr.id],op=openOf(pr.id),wait=op.filter(k=>k.
 function projDetail(){const d=duan[cur.id];detail.replaceChildren();
  detail.append(el('p','eyebrow','Dự án đang xem'),el('h2',null,cur.name),el('p','muted',cur.phase));
  const lk=d&&typeof d.link_drive==='string'&&d.link_drive.startsWith('https://')?d.link_drive:null;if(lk){const A=el('a','drive','Mở thư mục Google Drive ↗');A.href=lk;A.target='_blank';A.rel='noopener';detail.append(A);}else detail.append(el('p','tk-m','Chưa có link Google Drive'));
+ const cl=d&&chatLink(d.link_chat);if(cl)detail.append(chatA(cl));
+ if(db){const f=el('form','tk-form lk');const inp=el('input');inp.type='url';inp.placeholder='Dán link đoạn chat làm việc (https://claude.ai/...)';inp.value=(d&&d.link_chat)||'';const bt=el('button','go',cl?'Đổi link chat':'Gắn link chat');bt.type='submit';const ms=el('p','hint');f.append(inp,bt,ms);
+  f.addEventListener('submit',async e=>{e.preventDefault();const v=inp.value.trim();if(v&&!chatLink(v)){ms.textContent='Link phải bắt đầu bằng https://claude.ai/';return;}bt.disabled=true;
+   try{await db.doc('du_an/'+cur.id).set({...(duan[cur.id]||{ten:cur.name,giai_doan:cur.phase}),link_chat:v,cap_nhat_luc:new Date().toISOString()});ms.textContent='Đã lưu.';}catch{ms.textContent='Chưa lưu được.';}bt.disabled=false;});
+  detail.append(f);}
  const ps=prjStatus(cur);const b=el('span','badge');const dt=el('span','dot '+(ps.tone==='wait'?'wait':ps.tone==='run'?'':'idle'));b.append(dt,document.createTextNode(ps.text));detail.append(b);
  if(d){detail.append(el('h3',null,'Đang tới đâu'),el('p','copy',d.buoc_hien_tai||''));
   if(d.tien_do!=null){const bar=el('div','pbar');const f=el('span');f.style.width=Math.max(0,Math.min(100,+d.tien_do))+'%';bar.append(f);detail.append(bar,el('p','tk-m',d.tien_do+'%'+(d.tien_do_mo_ta?' · '+d.tien_do_mo_ta:'')));}
@@ -190,7 +198,7 @@ function projDetail(){const d=duan[cur.id];detail.replaceChildren();
  else detail.append(el('p','copy','Friday chưa ghi tiến độ cho dự án này. Giao việc cho Friday ở dự án này để bắt đầu theo dõi.'));
  const op=openOf(cur.id);const box=el('div','live');box.append(el('h3',null,'Phiếu đang mở ('+op.length+')'));
  if(!op.length)box.append(el('p','hint','Không có phiếu đang mở.'));
- for(const k of op){const it=el('div','tk');const h=el('div','tk-h');const who=(people.find(p=>p.id===k.nguoi_lam)||{}).name||k.nguoi_lam;h.append(el('strong',null,k.job),el('span','tk-st st-'+(STATE_OF[k.trang_thai]??'idle'),k.trang_thai));it.append(h,el('p','tk-m',who+' · '+(k.ma_phieu||k.id)+(k.han?' · hạn '+k.han:'')));it.style.cursor='pointer';it.onclick=()=>pick(k.nguoi_lam);box.append(it);}
+ for(const k of op){const it=el('div','tk');const h=el('div','tk-h');const who=(people.find(p=>p.id===k.nguoi_lam)||{}).name||k.nguoi_lam;h.append(el('strong',null,k.job),el('span','tk-st st-'+(STATE_OF[k.trang_thai]??'idle'),k.trang_thai));it.append(h,el('p','tk-m',who+' · '+(k.ma_phieu||k.id)+(k.han?' · hạn '+k.han:'')));{const u=chatLink(k.link_chat)||chatLink((duan[k.du_an]||{}).link_chat);if(u){const A=chatA(u,'Mở đoạn chat ↗');A.onclick=e=>e.stopPropagation();it.append(A);}}it.style.cursor='pointer';it.onclick=()=>pick(k.nguoi_lam);box.append(it);}
  detail.append(box);}
 (async()=>{for(let i=0;i<40&&!db;i++)await new Promise(r=>setTimeout(r,250));if(!db)return;
  db.collection('du_an').onSnapshot(s=>{duan={};s.docs.forEach(d=>duan[d.id]=d.data());syncProjects();drawProjects();if(sel==='proj'&&!detail.contains(document.activeElement))projDetail();},()=>{});})();
