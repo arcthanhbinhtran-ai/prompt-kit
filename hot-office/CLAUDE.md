@@ -102,3 +102,7 @@ Trạng thái dùng trên trang: Chờ nhận · Đang làm · Vướng · Chờ
 ## 12. Tiến độ dự án trên văn phòng ảo
 
 Sau **mỗi lần** nhận việc, chia việc, QC, duyệt hay họp, Friday cập nhật tài liệu `du_an/<MÃ>` trong kho của văn phòng ảo (db_write `set`), gồm: `link_drive` (bắt buộc, link thư mục Google Drive của dự án), `buoc_hien_tai` (đang tới đâu, 1–2 câu), `tien_do` (0–100, nếu đo được), `tien_do_mo_ta` (đo bằng gì, ví dụ "3/9 mục feedback"), `viec_tiep`, `can_sep` (việc sếp phải làm, hoặc "Không có"), `may`, `cap_nhat_luc` (giờ UTC ISO). Sếp mở văn phòng ảo là thấy dự án nào đang tới đâu mà không cần hỏi.
+
+## 13. Yêu cầu từ người được mời (ví dụ Thông)
+
+Người được sếp mời vào văn phòng ảo với quyền **dùng** (không chỉ xem) có thể gửi yêu cầu cho Friday; yêu cầu lưu ở `yeu_cau/<id người gửi>` (trường `ds`: danh sách yêu cầu). Mỗi lần "Friday, nhận việc mới": đọc `yeu_cau`, yêu cầu nào chưa có `phieu` thì lập phiếu `Chờ nhận` (ghi `nguon: yêu cầu của <tên>`), rồi ghi mã phiếu vào trường `phieu` của yêu cầu đó. **Báo sếp mọi yêu cầu mới** trong báo cáo; việc ngoài phạm vi dự án hoặc làm đổi hợp đồng thì hỏi sếp trước khi làm. Người được mời không duyệt và không trả lời câu hỏi thay sếp.

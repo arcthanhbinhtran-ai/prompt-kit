@@ -1,3 +1,4 @@
+let isOwner=true,meId=null,reqs={},userNs=null;
 let duan={};
 const chatLink=u=>typeof u==='string'&&/^https:\/\/claude\.ai\//.test(u)?u:null;
 const chatA=(u,t)=>{const A=document.createElement('a');A.className='drive';A.href=u;A.target='_blank';A.rel='noopener';A.textContent=t||'Mở đoạn chat làm việc ↗';return A;};
@@ -132,17 +133,21 @@ function liveDetail(o){
  const list=el('div','tk-list');list.id='tk-list';box.append(list);fillList(o,list);
  if(!db){box.append(el('p','hint',dbState==='off'?'Đăng nhập Claude để giao việc từ đây.':'Đang kết nối kho phiếu…'));detail.append(box);return;}
  if(o.id!=='fri'){box.append(el('p','hint',o.name+' chỉ làm từng việc do Friday chia, ở bất kỳ dự án nào. Muốn giao việc, bấm Friday.'));detail.append(box);return;}
+ const rq=reqFor(cur.id);if(rq.length){const rb=el('div','tk-list');rb.append(el('p','eyebrow','Yêu cầu gửi Friday ('+rq.length+')'));for(const r of rq){const it=el('div','tk');const h=el('div','tk-h');h.append(el('strong',null,r.job),el('span','tk-st st-'+(r.phieu?'idle':'wait'),r.phieu?'Đã thành phiếu':'Chờ Friday nhận'));const who=el('span');who.textContent='…';setName(who,r.by);const m=el('p','tk-m');m.append(document.createTextNode('Từ '),who,document.createTextNode(' · '+fmt(r.tao_luc)+(r.han?' · hạn '+r.han:'')));it.append(h,m);rb.append(it);}box.append(rb);}
  const f=el('form','tk-form');
- const lab=el('label',null,'Giao việc cho Friday · dự án '+cur.id);
+ const lab=el('label',null,(isOwner?'Giao việc cho Friday':'Gửi yêu cầu cho Friday')+' · dự án '+cur.id);
  const ta=el('textarea');ta.required=true;ta.rows=3;ta.placeholder='Ví dụ: ra xong phần mặt đứng '+cur.id+' trong tuần';lab.append(ta);
  const lab2=el('label',null,'Hạn');const due=el('input');due.type='date';lab2.append(due);
- const btn=el('button','go','Giao việc');btn.type='submit';
+ const btn=el('button','go',isOwner?'Giao việc':'Gửi yêu cầu');btn.type='submit';
  const msg=el('p','hint');
  f.append(lab,lab2,btn,msg);
  f.addEventListener('submit',async e=>{e.preventDefault();const job=ta.value.trim();if(!job)return;btn.disabled=true;msg.textContent='Đang lưu…';
   const id='VP-'+Date.now().toString(36).toUpperCase();
-  try{await db.doc('phieu/'+id).set({du_an:cur.id,nguoi_lam:o.id,job,han:due.value||'',trang_thai:'Chờ nhận',nguon:'văn phòng ảo',tao_luc:new Date().toISOString()});ta.value='';due.value='';msg.textContent='Đã giao. Trưởng phòng nhận ở lần chạy kế tiếp, hoặc nhắn "nhận việc mới" trong chat.';}
-  catch{msg.textContent='Chưa lưu được. Chỉ chủ văn phòng mới giao việc được.';}
+  try{if(isOwner){await db.doc('phieu/'+id).set({du_an:cur.id,nguoi_lam:o.id,job,han:due.value||'',trang_thai:'Chờ nhận',nguon:'văn phòng ảo',tao_luc:new Date().toISOString()});msg.textContent='Đã giao. Friday nhận ở lần chạy kế tiếp, hoặc nhắn "Friday, nhận việc mới" trong chat.';}
+   else{if(!meId)throw 0;const ref=db.doc('yeu_cau/'+meId);let ds=[];try{const sn=await ref.get();if(sn.exists)ds=[...(sn.data().ds||[])];}catch{}
+    ds.push({id,du_an:cur.id,job,han:due.value||'',tao_luc:new Date().toISOString()});await ref.set({ds});msg.textContent='Đã gửi yêu cầu cho Friday. Sếp và Friday sẽ thấy yêu cầu này.';}
+   ta.value='';due.value='';}
+  catch{msg.textContent='Chưa gửi được. Anh/chị cần được mời với quyền dùng (không chỉ xem) trang này.';}
   btn.disabled=false;});
  box.append(f);detail.append(box);}
 function fillList(o,list){list.replaceChildren();const ks=mine(o.id);
@@ -187,9 +192,10 @@ function projDetail(){const d=duan[cur.id];detail.replaceChildren();
  detail.append(el('p','eyebrow','Dự án đang xem'),el('h2',null,cur.name),el('p','muted',cur.phase));
  const lk=d&&typeof d.link_drive==='string'&&d.link_drive.startsWith('https://')?d.link_drive:null;if(lk){const A=el('a','drive','Mở thư mục Google Drive ↗');A.href=lk;A.target='_blank';A.rel='noopener';detail.append(A);}else detail.append(el('p','tk-m','Chưa có link Google Drive'));
  const cl=d&&chatLink(d.link_chat);if(cl)detail.append(chatA(cl));
- if(db){const f=el('form','tk-form lk');const inp=el('input');inp.type='url';inp.placeholder='Dán link đoạn chat làm việc (https://claude.ai/...)';inp.value=(d&&d.link_chat)||'';const bt=el('button','go',cl?'Đổi link chat':'Gắn link chat');bt.type='submit';const ms=el('p','hint');f.append(inp,bt,ms);
-  f.addEventListener('submit',async e=>{e.preventDefault();const v=inp.value.trim();if(v&&!chatLink(v)){ms.textContent='Link phải bắt đầu bằng https://claude.ai/';return;}bt.disabled=true;
-   try{await db.doc('du_an/'+cur.id).set({...(duan[cur.id]||{ten:cur.name,giai_doan:cur.phase}),link_chat:v,cap_nhat_luc:new Date().toISOString()});ms.textContent='Đã lưu.';}catch{ms.textContent='Chưa lưu được.';}bt.disabled=false;});
+ if(d&&d.session_code&&!cl)detail.append(el('p','tk-m','Phiên Claude Code cục bộ · session ID: '+d.session_code+' (mở trong app Claude Desktop trên máy làm việc)'));
+ if(db){const f=el('form','tk-form lk');const inp=el('input');inp.type='url';inp.type='text';inp.placeholder='Dán link chat (https://claude.ai/...) hoặc session ID của phiên Code';inp.value=(d&&(d.link_chat||d.session_code))||'';const bt=el('button','go',cl?'Đổi link chat':'Gắn link chat');bt.type='submit';const ms=el('p','hint');f.append(inp,bt,ms);
+  f.addEventListener('submit',async e=>{e.preventDefault();const v=inp.value.trim();const isId=/^[A-Za-z0-9_-]{8,80}$/.test(v);if(v&&!chatLink(v)&&!isId){ms.textContent='Dán link https://claude.ai/... hoặc session ID';return;}bt.disabled=true;
+   try{await db.doc('du_an/'+cur.id).set({...(duan[cur.id]||{ten:cur.name,giai_doan:cur.phase}),link_chat:chatLink(v)?v:'',session_code:isId?v:'',cap_nhat_luc:new Date().toISOString()});ms.textContent='Đã lưu.';}catch{ms.textContent='Chưa lưu được.';}bt.disabled=false;});
   detail.append(f);}
  const ps=prjStatus(cur);const b=el('span','badge');const dt=el('span','dot '+(ps.tone==='wait'?'wait':ps.tone==='run'?'':'idle'));b.append(dt,document.createTextNode(ps.text));detail.append(b);
  if(d){detail.append(el('h3',null,'Đang tới đâu'),el('p','copy',d.buoc_hien_tai||''));
@@ -206,3 +212,14 @@ function projDetail(){const d=duan[cur.id];detail.replaceChildren();
 function syncProjects(){for(const [id,d] of Object.entries(duan)){if(!/^[A-Z0-9_-]{2,12}$/.test(id))continue;let p=projects.find(x=>x.id===id);
  if(!p){const idle=T('idle','Rảnh','Chưa có việc','Friday chưa chia việc.','—','Chờ Friday');p={id,name:d.ten||id,phase:d.giai_doan||'',real:true,goal:'',copy:'',out:'—',decide:'—',tasks:Object.fromEntries(ORDER.map(r=>[r,idle]))};projects.push(p);}
  else{if(d.ten)p.name=d.ten;if(d.giai_doan)p.phase=d.giai_doan;}}}
+
+// ---------- yêu cầu từ người được mời ----------
+function reqFor(pid){const out=[];for(const [uid,d] of Object.entries(reqs))for(const r of (d.ds||[]))if(r.du_an===pid)out.push({...r,by:uid});return out.sort((a,b)=>(b.tao_luc||'').localeCompare(a.tao_luc||''));}
+async function setName(span,uid){try{const ps=await userNs.profiles([uid]);span.textContent=(ps[uid]&&ps[uid].name)||'người được mời';}catch{span.textContent='người được mời';}}
+(async()=>{try{userNs=window.claude?.use?await window.claude.use('user'):null;}catch{userNs=null;}
+ if(userNs){try{isOwner=(await userNs.isOwner())??true;}catch{}try{meId=await userNs.id();}catch{}}
+ for(let i=0;i<40&&!db;i++)await new Promise(r=>setTimeout(r,250));if(!db)return;
+ if(sel!=='proj')pick(sel);
+ db.collection('yeu_cau').onSnapshot(s=>{reqs={};s.docs.forEach(d=>reqs[d.id]=d.data());const n=Object.values(reqs).reduce((a,d)=>a+(d.ds||[]).filter(r=>!r.phieu).length,0);
+  const ib=document.querySelector('#inbox');if(n&&isOwner)ib.textContent=ib.textContent.replace(/ · Yêu cầu mới \d+$/,'')+' · Yêu cầu mới '+n;
+  if(sel==='fri'&&!detail.contains(document.activeElement))pick('fri');},()=>{});})();
