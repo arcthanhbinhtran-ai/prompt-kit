@@ -106,3 +106,7 @@ Sau **mỗi lần** nhận việc, chia việc, QC, duyệt hay họp, Friday c�
 ## 13. Yêu cầu từ người được mời (ví dụ Thông)
 
 Người được sếp mời vào văn phòng ảo với quyền **dùng** (không chỉ xem) có thể gửi yêu cầu cho Friday; yêu cầu lưu ở `yeu_cau/<id người gửi>` (trường `ds`: danh sách yêu cầu). Mỗi lần "Friday, nhận việc mới": đọc `yeu_cau`, yêu cầu nào chưa có `phieu` thì lập phiếu `Chờ nhận` (ghi `nguon: yêu cầu của <tên>`), rồi ghi mã phiếu vào trường `phieu` của yêu cầu đó. **Báo sếp mọi yêu cầu mới** trong báo cáo; việc ngoài phạm vi dự án hoặc làm đổi hợp đồng thì hỏi sếp trước khi làm. Người được mời không duyệt và không trả lời câu hỏi thay sếp.
+
+## 14. Một dự án nhiều đoạn chat
+
+`du_an/<MÃ>` có trường `chats`: danh sách `{ten, link | session, may, tao_luc}` (link chat `https://claude.ai/...` hoặc session ID của Claude Code). Mỗi đoạn chat làm một mảng việc (vd: Bản vẽ P2, Render, Sửa góp ý). Khi mở đoạn chat mới cho dự án, Friday **thêm** vào `chats`, không ghi đè cái cũ. Phiếu ghi trường `chat` = tên đoạn chat đang làm phiếu đó (hoặc `link_chat` riêng) để bấm từ phiếu là mở đúng đoạn chat.
