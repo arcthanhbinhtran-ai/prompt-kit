@@ -182,6 +182,7 @@ function prjStatus(pr){const d=duan[pr.id],op=openOf(pr.id),wait=op.filter(k=>k.
  return{tone:'none',text:'Chưa có phiếu'};}
 function projDetail(){const d=duan[cur.id];detail.replaceChildren();
  detail.append(el('p','eyebrow','Dự án đang xem'),el('h2',null,cur.name),el('p','muted',cur.phase));
+ const lk=d&&typeof d.link_drive==='string'&&d.link_drive.startsWith('https://')?d.link_drive:null;if(lk){const A=el('a','drive','Mở thư mục Google Drive ↗');A.href=lk;A.target='_blank';A.rel='noopener';detail.append(A);}else detail.append(el('p','tk-m','Chưa có link Google Drive'));
  const ps=prjStatus(cur);const b=el('span','badge');const dt=el('span','dot '+(ps.tone==='wait'?'wait':ps.tone==='run'?'':'idle'));b.append(dt,document.createTextNode(ps.text));detail.append(b);
  if(d){detail.append(el('h3',null,'Đang tới đâu'),el('p','copy',d.buoc_hien_tai||''));
   if(d.tien_do!=null){const bar=el('div','pbar');const f=el('span');f.style.width=Math.max(0,Math.min(100,+d.tien_do))+'%';bar.append(f);detail.append(bar,el('p','tk-m',d.tien_do+'%'+(d.tien_do_mo_ta?' · '+d.tien_do_mo_ta:'')));}

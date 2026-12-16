@@ -4,6 +4,8 @@ Trưởng phòng cập nhật file này khi có dự án mới hoặc đổi th�
 
 Gốc Drive: `G:\My Drive\00.WORK\`
 
+Link Google Drive từng dự án: LTH https://drive.google.com/drive/folders/17Hh8GyLK7jIAvy27BJ9AX4QGe2Zhef-P · TTR https://drive.google.com/drive/folders/13pvqD193fwnHs73Cl1YdyBkQA6PEJr4r · DND https://drive.google.com/drive/folders/1UJuMR6flSDifSiHaQ7Mjh77lM6b3O0pd · GSTAY https://drive.google.com/drive/folders/1eiEvRgODbKo8vN4YGzPF8n52OgceqPwU · GVB https://drive.google.com/drive/folders/18sZbn6si6n5CDj8xPizztbBQ9s_kKMUU · NCM https://drive.google.com/drive/folders/1ee_eSARPCa6ombVCN5GI7UMIRmkHEylI (cần sếp xác nhận đúng thư mục)
+
 **Luật chung (sếp chốt 16/12/2026): làm trên ổ máy, chốt xong mới đồng bộ lên ổ G.**
 
 | Máy | Tên máy Windows | Gốc làm việc trên máy | Ghi chú |
