@@ -8,8 +8,8 @@ Gốc Drive: `G:\My Drive\00.WORK\`
 
 | Máy | Tên máy Windows | Gốc làm việc trên máy | Ghi chú |
 |---|---|---|---|
-| PC HOT | DESKTOP-QP0H763 (user ADMIN) | `E:\00.WORK\02. HOT\` | Có SketchUp, Rhino, Blender nối Claude |
-| PC Bình | (cần cập nhật) | (cần cập nhật) | |
+| PC HOT | (cần cập nhật) | `Desktop\BINH\` | Chưa nối Claude |
+| PC Bình | DESKTOP-QP0H763 (user ADMIN) | `E:\00.WORK\02. HOT\` | Có SketchUp, Rhino, Blender nối Claude |
 
 - **Bắt đầu phiếu:** so file trên máy với bản trên ổ G. Ổ G mới hơn thì chép về máy trước khi làm.
 - **Trong khi làm:** chỉ mở, sửa, lưu trên ổ máy. Phiếu ghi rõ làm trên máy nào.
