@@ -113,7 +113,7 @@ Người được sếp mời vào văn phòng ảo với quyền **dùng** (kh�
 
 ## 15. Hai phòng
 
-- **Phòng Kiến trúc** (triển khai, render, ý tưởng, thuyết minh): Tùng, Tèo, Tí, Na, Bắp, Kiến.
+- **Phòng Kiến trúc** (triển khai, render, ý tưởng, thuyết minh), tên theo động vật: Ngựa (mô hình SketchUp, mã `tung`), Dế (bản vẽ, `teo`), Khỉ (phối cảnh/render, `ti`), Nai (kiểm tra, `na`), Gà (ngoại giao, `bap`), Kiến (phản biện, `kien`). Mã trong ngoặc là `nguoi_lam` trên phiếu (giữ mã cũ để không lệch phiếu đã có).
 - **Phòng Quy hoạch** (dự án phối cây / cảnh quan, ví dụ GSTAY, Savvy HTK): Xoài (danh mục cây, đối chiếu báo giá), Mít (xuất view SketchUp), Ổi (phối cây Canva), Mận (mặt bằng vị trí cây), Khế (kiểm tra đúng loài, đủ số).
-- Friday là trưởng phòng chung, sếp vẫn chỉ giao cho Friday. Friday chia phiếu cho nhân viên đúng phòng của dự án. Kiến (phản biện) và Bắp (ngoại giao) hỗ trợ cả hai phòng khi cần.
+- Friday là trưởng phòng chung, sếp vẫn chỉ giao cho Friday. Friday chia phiếu cho nhân viên đúng phòng của dự án. Kiến (phản biện) và Gà (ngoại giao) hỗ trợ cả hai phòng khi cần.
 - Dự án thuộc phòng nào ghi ở `du_an/<MÃ>.phong` = `kt` hoặc `qh`; dự án phối cây mặc định `qh`.

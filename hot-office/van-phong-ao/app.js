@@ -8,11 +8,11 @@ const chatA=(u,t)=>{const A=document.createElement('a');A.className='drive';A.hr
 
 const ALL=[
 {id:'fri',name:'Friday',role:'Trưởng phòng AI',short:'Trưởng phòng',x:6.9,y:2.2,c:'#c9d999',prop:'agenda'},
-{id:'tung',name:'Tùng',role:'NV Mô hình · SketchUp',short:'Mô hình',x:1.55,y:2.45,c:'#d7a779',prop:'blocks'},
-{id:'teo',name:'Tèo',role:'NV Bản vẽ · hồ sơ',short:'Bản vẽ',x:1.55,y:5.45,c:'#9dbddc',prop:'plan'},
-{id:'ti',name:'Tí',role:'NV Phối cảnh · render',short:'Phối cảnh',x:3.6,y:7.35,c:'#b8a3d4',prop:'screens'},
-{id:'na',name:'Na',role:'NV Kiểm tra · QC',short:'Kiểm tra',x:7,y:6.05,c:'#8fc7b6',prop:'checks'},
-{id:'bap',name:'Bắp',role:'NV Ngoại giao · công văn',short:'Ngoại giao',x:4.45,y:1.34,c:'#d3bc8a',prop:'shelf'},
+{id:'tung',name:'Ngựa',role:'NV Mô hình · SketchUp',short:'Mô hình',x:1.55,y:2.45,c:'#d7a779',prop:'blocks'},
+{id:'teo',name:'Dế',role:'NV Bản vẽ · hồ sơ',short:'Bản vẽ',x:1.55,y:5.45,c:'#9dbddc',prop:'plan'},
+{id:'ti',name:'Khỉ',role:'NV Phối cảnh · render',short:'Phối cảnh',x:3.6,y:7.35,c:'#b8a3d4',prop:'screens'},
+{id:'na',name:'Nai',role:'NV Kiểm tra · QC',short:'Kiểm tra',x:7,y:6.05,c:'#8fc7b6',prop:'checks'},
+{id:'bap',name:'Gà',role:'NV Ngoại giao · công văn',short:'Ngoại giao',x:4.45,y:1.34,c:'#d3bc8a',prop:'shelf'},
 {id:'kien',name:'Kiến',role:'NV Phản biện',short:'Phản biện',x:5.55,y:7.55,c:'#e3907a',prop:'agenda'},
 {id:'xoai',room:'qh',name:'Xoài',role:'NV Danh mục cây · đối chiếu báo giá',short:'Danh mục cây',x:1.55,y:2.45,c:'#f2c14e',prop:'shelf'},
 {id:'mit',room:'qh',name:'Mít',role:'NV View · xuất góc nhìn SketchUp',short:'View SketchUp',x:1.55,y:5.45,c:'#b9c44a',prop:'blocks'},
@@ -22,7 +22,7 @@ const ALL=[
 ALL.forEach(o=>{if(!o.room)o.room=o.id==='fri'?'all':'kt';});
 const ROOMS={kt:'Phòng Kiến trúc',qh:'Phòng Quy hoạch'};
 let room='kt',people=ALL.filter(o=>o.room==='all'||o.room===room);
-const files={fri:'friday',tung:'tung',teo:'teo',ti:'ti',na:'na',bap:'bap',kien:'kien',xoai:'xoai',mit:'mit',oi:'oi',man:'man',khe:'khe'};
+const files={fri:'friday',tung:'ngua',teo:'de',ti:'khi',na:'nai',bap:'ga',kien:'kien',xoai:'xoai',mit:'mit',oi:'oi',man:'man',khe:'khe'};
 const asset=(id)=>window.M5_ASSETS?.[id]||'assets/characters/'+files[id]+'.svg';
 
 // ---------- dữ liệu dự án ----------
