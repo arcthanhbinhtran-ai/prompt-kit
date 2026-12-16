@@ -4,7 +4,7 @@ Cập nhật: 16/12/2026. Người viết: Claude (phiên render NCM trên PC HO
 
 ## 1. Dự án là gì
 
-- **NCM**: (anh bổ sung nghĩa của chữ viết tắt; trong các phiên làm việc chưa ghi). Nhà ở nhiều tầng, đang làm **phối cảnh nội thất (render)** cho tầng 2, 3, 4.
+- **NCM**: mã dự án, thư mục gốc `C:\Users\Admin\Desktop\BINH\NCM RENDER\` (PC HOT). Nhà ở nhiều tầng, đang làm **phối cảnh nội thất (render)** cho tầng 2, 3, 4.
   - T2: phòng em.
   - T3: phòng mẹ, bếp, phòng khách, phòng ăn.
   - T4: phòng chị.
