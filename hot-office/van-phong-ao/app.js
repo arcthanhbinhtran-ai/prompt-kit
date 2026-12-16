@@ -74,7 +74,7 @@ else{const n=o.prop==='screens'?2:1;for(let i=0;i<n;i++){let dx=.27+i*.52;box(g,
 const [mx,my]=p(x+.86,y+1.14,.015);
 add(g,'ellipse',{cx:mx,cy:my-2,rx:19,ry:7,fill:'#231d1c',opacity:.34});
 add(g,'image',{x:mx-30,y:my-73,width:60,height:75,href:asset(o.id),class:'mascot'});
-const t=cur.tasks[o.id];if(t.state==='wait'){add(g,'circle',{cx:mx+20,cy:my-70,r:7,fill:'#efb682',stroke:'#2b2420','stroke-width':1.5});add(g,'text',{x:mx+20,y:my-66,'text-anchor':'middle','font-size':11,'font-weight':900,fill:'#2b2420'}).textContent='!';}
+const t=eff(o.id);if(t.state==='wait'){add(g,'circle',{cx:mx+20,cy:my-70,r:7,fill:'#efb682',stroke:'#2b2420','stroke-width':1.5});add(g,'text',{x:mx+20,y:my-66,'text-anchor':'middle','font-size':11,'font-weight':900,fill:'#2b2420'}).textContent='!';}
 const namePos={fri:[30,-70],tung:[-33,-68],teo:[-34,-60],ti:[-31,-64],na:[32,-65],bap:[31,-65],kien:[34,-62]}[o.id];
 labelAt(o.id,o.name,mx+namePos[0],my+namePos[1]);}
 function cabin(){const g=on(add(world,'g',{}),'proj','Mô hình '+cur.name),x=3.76,y=3.82;
@@ -100,14 +100,67 @@ const things=[...people,{id:'proj',x:4.58,y:4.65}].sort((a,b)=>(a.x+a.y)-(b.x+b.
 
 // ---------- cột trái, chi tiết ----------
 function drawProjects(){plist.replaceChildren(...projects.map(pr=>{const b=document.createElement('button');b.type='button';b.className='project';b.setAttribute('aria-pressed',String(pr===cur));const mini=document.createElement('span');mini.className='mini';mini.textContent=pr.id.slice(0,4);const s=document.createElement('span');const st=document.createElement('strong');st.textContent=pr.name;const m=document.createElement('span');m.className='muted';m.textContent=pr.phase;s.append(st,m);b.append(mini,s);b.addEventListener('click',()=>{cur=pr;render('proj');});return b;}));}
-function drawCrew(){crew.replaceChildren(...people.map(o=>{const t=cur.tasks[o.id];const b=document.createElement('button');b.type='button';b.dataset.member=o.id;b.setAttribute('aria-pressed','false');const img=document.createElement('img');img.className='avatar';img.alt='';img.src=asset(o.id);const d=document.createElement('span');d.className='dot '+t.state;const n=document.createElement('strong');n.textContent=o.name;const sm=document.createElement('small');sm.textContent=o.short;b.append(img,d,n,sm);b.addEventListener('click',()=>pick(o.id));return b;}));}
+function drawCrew(){crew.replaceChildren(...people.map(o=>{const t=eff(o.id);const b=document.createElement('button');b.type='button';b.dataset.member=o.id;b.setAttribute('aria-pressed','false');const img=document.createElement('img');img.className='avatar';img.alt='';img.src=asset(o.id);const d=document.createElement('span');d.className='dot '+t.state;const n=document.createElement('strong');n.textContent=o.name;const sm=document.createElement('small');sm.textContent=o.short;b.append(img,d,n,sm);b.addEventListener('click',()=>pick(o.id));return b;}));}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function pick(id){document.querySelectorAll('[data-member]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.member===id)));document.querySelectorAll('.label').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));document.querySelectorAll('.station').forEach(el=>el.classList.toggle('active',el.dataset.id===id));
+let sel='proj';
+function pick(id){sel=id;document.querySelectorAll('[data-member]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.member===id)));document.querySelectorAll('.label').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));document.querySelectorAll('.station').forEach(el=>el.classList.toggle('active',el.dataset.id===id));
 const badge=cur.real?'<span class="real">Dữ liệu thật · 16/12</span>':'<span class="sample">Dữ liệu minh họa</span>';
 const o=people.find(x=>x.id===id);
 if(!o){detail.innerHTML='<p class="eyebrow">Dự án đang xem</p><h2>'+esc(cur.name)+'</h2><p class="muted">'+esc(cur.phase)+'</p><span class="badge"><span class="dot '+(cur.real?'':'idle')+'"></span>'+badge+'</span><h3>'+esc(cur.goal)+'</h3><p class="copy">'+esc(cur.copy)+'</p><div class="spec"><div><strong>Đầu ra</strong>'+esc(cur.out)+'</div><div><strong>Cần sếp chốt</strong>'+esc(cur.decide)+'</div></div><p class="hint">Chọn một vai để xem đầu việc.</p>';return;}
-const t=cur.tasks[o.id];
+const t=eff(o.id);
 detail.innerHTML='<img class="hero" alt="" src="'+asset(o.id)+'"><p class="eyebrow">'+esc(o.role)+' · '+esc(cur.id)+'</p><h2>'+esc(o.name)+'</h2><p class="muted">'+badge+'</p><span class="badge"><span class="dot '+t.state+'"></span>'+esc(t.status)+'</span><h3>'+esc(t.job)+'</h3><p class="copy">'+esc(t.desc)+'</p><div class="spec"><div><strong>Đầu ra</strong>'+esc(t.out)+'</div><div><strong>Bước tiếp theo</strong>'+esc(t.next)+'</div></div><button type="button" class="back">Về dự án '+esc(cur.id)+'</button>';
-detail.querySelector('.back').addEventListener('click',()=>pick('proj'));}
+detail.querySelector('.back').addEventListener('click',()=>pick('proj'));liveDetail(o);}
 function render(sel){drawProjects();drawCrew();drawScene();document.querySelector('#scene-title').textContent='Phòng làm việc · '+cur.name;document.querySelector('#source').textContent=cur.real?'Theo phiếu trong repo, cập nhật tay':'Dữ liệu minh họa';document.querySelector('#foot').textContent=cur.real?'LTH: trạng thái lấy từ phiếu giao việc thật ngày 16/12/2026, chưa tự cập nhật. Các dự án khác là dữ liệu minh họa.':'Dự án này đang dùng dữ liệu minh họa, chưa nối phiếu giao việc thật.';pick(sel);}
+
+// ---------- giao việc qua văn phòng ảo (lưu chung, trưởng phòng AI đọc) ----------
+let db=null,tickets=[],dbState='wait';
+const ACTIVE=k=>!['Xong','Huỷ'].includes(k.trang_thai);
+const STATE_OF={'Chờ nhận':'wait','Vướng':'wait','Chờ sếp duyệt':'wait','Đang làm':'','Chờ kiểm tra':'','Sếp đã duyệt':'idle','Sếp trả lại':'wait'};
+function mine(id){return tickets.filter(k=>k.du_an===cur.id&&k.nguoi_lam===id).sort((a,b)=>(b.tao_luc||'').localeCompare(a.tao_luc||''));}
+function eff(id){const base=cur.tasks[id];const k=mine(id).find(ACTIVE);if(!k)return base;
+ const st=k.cau_hoi&&!k.tra_loi?'Vướng':k.trang_thai;
+ return T(STATE_OF[st]??'',st,k.job,k.mo_ta||'Phiếu giao từ văn phòng ảo.',k.dau_ra||base.out,k.cau_hoi&&!k.tra_loi?'Chờ sếp trả lời câu hỏi':st==='Chờ nhận'?'Trưởng phòng nhận phiếu ở lần chạy kế tiếp':base.next);}
+const fmt=t=>{try{const d=new Date(t);return d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch{return ''}};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+function liveDetail(o){
+ const box=el('div','live');
+ box.append(el('h3',null,'Phiếu giao việc'));
+ const list=el('div','tk-list');list.id='tk-list';box.append(list);fillList(o,list);
+ if(!db){box.append(el('p','hint',dbState==='off'?'Đăng nhập Claude để giao việc từ đây.':'Đang kết nối kho phiếu…'));detail.append(box);return;}
+ const f=el('form','tk-form');
+ const lab=el('label',null,o.id==='fri'?'Giao cho trưởng phòng tự chia việc':'Giao việc mới cho '+o.name);
+ const ta=el('textarea');ta.required=true;ta.rows=3;ta.placeholder=o.id==='fri'?'Ví dụ: ra xong phần mặt đứng '+cur.id+' trong tuần':'Ví dụ: ra lại tờ CB-AR-15 theo bản 21.1';lab.append(ta);
+ const lab2=el('label',null,'Hạn');const due=el('input');due.type='date';lab2.append(due);
+ const btn=el('button','go','Giao việc');btn.type='submit';
+ const msg=el('p','hint');
+ f.append(lab,lab2,btn,msg);
+ f.addEventListener('submit',async e=>{e.preventDefault();const job=ta.value.trim();if(!job)return;btn.disabled=true;msg.textContent='Đang lưu…';
+  const id='VP-'+Date.now().toString(36).toUpperCase();
+  try{await db.doc('phieu/'+id).set({du_an:cur.id,nguoi_lam:o.id,job,han:due.value||'',trang_thai:'Chờ nhận',nguon:'văn phòng ảo',tao_luc:new Date().toISOString()});ta.value='';due.value='';msg.textContent='Đã giao. Trưởng phòng nhận ở lần chạy kế tiếp, hoặc nhắn "nhận việc mới" trong chat.';}
+  catch{msg.textContent='Chưa lưu được. Chỉ chủ văn phòng mới giao việc được.';}
+  btn.disabled=false;});
+ box.append(f);detail.append(box);}
+function fillList(o,list){list.replaceChildren();const ks=mine(o.id);
+ if(!ks.length){list.append(el('p','hint','Chưa có phiếu nào cho vai này ở '+cur.id+'.'));return;}
+ for(const k of ks.slice(0,6)){const it=el('div','tk');
+  const head=el('div','tk-h');head.append(el('strong',null,k.job),el('span','tk-st st-'+(STATE_OF[k.trang_thai]??'idle'),k.trang_thai));
+  const meta=el('p','tk-m',(k.ma_phieu||k.id)+' · '+fmt(k.tao_luc)+(k.han?' · hạn '+k.han:''));
+  it.append(head,meta);
+  if(k.mo_ta)it.append(el('p','tk-m',k.mo_ta));
+  if(k.cau_hoi&&!k.tra_loi&&db){const q=el('div','tk-q');q.append(el('p',null,'Hỏi: '+k.cau_hoi));const inp=el('input');inp.placeholder='Trả lời của anh';const b=el('button','go','Gửi');b.type='button';b.onclick=async()=>{if(!inp.value.trim())return;b.disabled=true;try{await db.doc('phieu/'+k.id).update({tra_loi:inp.value.trim(),tra_loi_luc:new Date().toISOString()});}catch{b.disabled=false;}};q.append(inp,b);it.append(q);}
+  else if(k.cau_hoi)it.append(el('p','tk-m','Hỏi: '+k.cau_hoi+' → '+k.tra_loi));
+  if(k.trang_thai==='Chờ sếp duyệt'&&db){const r=el('div','tk-a');const ok=el('button','go','Duyệt');ok.type='button';const no=el('button','back','Trả lại');no.type='button';
+   ok.onclick=async()=>{ok.disabled=no.disabled=true;try{await db.doc('phieu/'+k.id).update({trang_thai:'Sếp đã duyệt',duyet_luc:new Date().toISOString()});}catch{ok.disabled=no.disabled=false;}};
+   no.onclick=async()=>{ok.disabled=no.disabled=true;try{await db.doc('phieu/'+k.id).update({trang_thai:'Sếp trả lại',duyet_luc:new Date().toISOString()});}catch{ok.disabled=no.disabled=false;}};
+   r.append(ok,no);it.append(r);}
+  list.append(it);}}
+function refreshLive(){drawCrew();drawScene();document.querySelectorAll('[data-member]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.member===sel)));document.querySelectorAll('.label').forEach(x=>x.classList.toggle('selected',x.dataset.id===sel));
+ const n=tickets.filter(k=>k.trang_thai==='Chờ nhận').length,w=tickets.filter(k=>k.trang_thai==='Chờ sếp duyệt'||(k.cau_hoi&&!k.tra_loi)).length;
+ document.querySelector('#inbox').textContent=n||w?('Chờ nhận '+n+' · Chờ anh '+w):'Không có việc chờ';
+ const o=people.find(x=>x.id===sel);const list=document.querySelector('#tk-list');
+ if(o&&list&&!detail.contains(document.activeElement))pick(sel);else if(o&&list)fillList(o,list);}
 render('proj');
+(async()=>{try{db=window.claude?.use?await window.claude.use('db'):null;}catch{db=null;}
+ if(!db){dbState='off';if(sel!=='proj')pick(sel);return;}
+ dbState='on';document.querySelector('#inbox').textContent='Đang tải phiếu…';
+ db.collection('phieu').onSnapshot(s=>{tickets=s.docs.map(d=>({id:d.id,...d.data()}));refreshLive();},()=>{document.querySelector('#inbox').textContent='Không tải được phiếu';});})();
