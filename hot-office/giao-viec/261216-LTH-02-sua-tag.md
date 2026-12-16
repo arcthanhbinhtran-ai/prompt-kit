@@ -4,7 +4,7 @@ du_an: LTH
 nguoi_lam: nv-mo-hinh
 may: PC Bình
 phan_mem: SketchUp
-trang_thai: Chờ kiểm tra
+trang_thai: Chờ sếp duyệt
 can_phan_bien: không
 han: 2026-12-16
 so_lan_tra_lai: 1
@@ -59,4 +59,16 @@ Lỗi: 1) `Group#53` (lưới, 544 nét trên `930 - GRID 3000`) – gắn `900 
 Số kiểm lại (21.1, modified? = false trước/sau khi soát): 123 tag · 11/96 cấp ngoài Untagged · 111 mặt/cạnh trên tag (110 REF + 1 `152 - Open` trong definition không đặt) – khớp báo cáo.
 Chưa so được: `Group#479` – tag `HIDE` đã xoá ở 21.1, không mở 21.0 (sẽ đổi model đang mở) nên chưa biết trước đây HIDE có ẩn ở scene nào. Nay `990 - HIDE` ẩn ở cả 17 scene → chờ sếp chốt câu hỏi 2.
 Sếp cần chốt thêm: `189` trong bảng quy tắc 4.7 đang là `189 - Plumbing 3` – biên bản đặt `189 - Water in`, cần đưa vào phiếu 03 (hiện phiếu 03 chỉ ghi mục 3, 5, 6).
+
+QC 2026-12-16 lần 2: ĐẠT
+Soát trên model thật: `E:\00.WORK\02. HOT\LTH\161226 - LTH 21.1.skp` (mtime 13:14:24), chỉ đọc, `modified? = false` trước và sau (3 đoạn Ruby đọc).
+1) 3 lỗi lần 1 đã hết: `Group#53` mang `930 - GRID 3000`, hiện đúng ở Scene 1, 2, 3, 5, 6, 7, 12 · quét toàn bộ 125 tên tag (kể Untagged) không còn ký tự có dấu (NamO: `Cua - Khung`, `Cua - Kinh`, `Cua - Phu kien`) · báo cáo Lần 2 đã ghi số cạnh: 250 + 33 bản tách = 283, tất cả từ `000 - AROUND` (bật cả 17 scene).
+2) Quyết định 11:04 đúng: `Component#440 CABIN TACH - san tang 1` → `014 - 1ST finished`; 3 `ĐỊNH VỊ TRỤC` → `201 - Axis` (bật 17 scene); `Component#445 - BAN TACH TANG` → `020 - 2ND`; `Group#134` → `001 - GROUND` (ẩn cả 17 scene – sếp chọn giữ, 13:13); `Group#65`, `Component#414` → `990 - HIDE`; `Group#479` ở `990 - HIDE` (trong Component#82); `189 - Water interior`; `310 - FOUNDATION` giữ.
+3) 4 tấm 25 mm đã xoá: không còn definition `Group#579/581/582/584`.
+4) Số: 124 tag · 0/92 cấp ngoài Untagged (96 − 4 tấm) · 111 mặt/cạnh trên tag = 110 REF + 1 `152 - Open` (definition không đặt).
+5) Quét lại 124 tag với bảng 4.7: không có tag không số ngoài REF / NamO Door / 5D+; đủ mọi tag "Giữ khi rỗng"; tên khớp bảng hoặc là biến thể cho phép (`0X2 … / bar top`, `181`/`184 - Switch`/`185 - Socket / Standby power`/`186 - CB` là tên tạm đặt lại theo công trình, `301`, `311–313` trong dải móng 301–319, `189 - Water interior` và `310 - FOUNDATION` theo quyết định sếp).
+6) Bản 21.0 mtime 2026-12-16 09:45:53 – không đổi.
+Ghi nhận (không phải lỗi) – sếp xoá móng không dùng lúc nghỉ, lưu 13:14:
+  a) Tag móng sau khi xoá: KHÔNG tag nào rỗng – `300 - STRUCTURE` 1, `301 - Mong option 1` 4, `310 - FOUNDATION` 1, `311 - Mong don` 37, `312 - Mong kim cuong` 19, `313 - Da kieng` 1 đối tượng, tất cả đều nằm trong definition có đặt. Theo bảng 4.7 chỉ `300` là "Giữ khi rỗng"; 301–319 (kể cả 310) không thuộc danh sách này.
+  b) Definition móng mồ côi: 0 definition móng riêng. Có 1 definition tổng hợp mồ côi `Component#447 - BAN TACH TANG` (bản tách tầng cũ) chứa lồng 310/311/313. Model có tổng 20 definition không còn instance – để nguyên theo câu 10 sếp đã chốt.
 
