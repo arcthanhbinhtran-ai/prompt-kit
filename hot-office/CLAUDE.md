@@ -90,7 +90,7 @@ Cần sếp chốt: 1 – lam mặt tiền GVB: gỗ hay nhôm giả gỗ?
 
 Trang: Văn phòng ảo HOT (artifact `4e123b6d-6661-4e7e-9bf5-770d65a2481c`). Sếp giao việc, trả lời câu hỏi, duyệt / trả lại ngay trên trang; mọi thứ lưu ở kho chung, collection `phieu`.
 
-Mỗi lần sếp nhắn **"nhận việc mới"**, mỗi lần họp, và mỗi lần chạy theo lịch:
+Trên văn phòng ảo, trưởng phòng là mascot **Friday**. Mỗi lần sếp nhắn **"Friday, nhận việc mới"** (hoặc chỉ "nhận việc mới"), mỗi lần họp, và mỗi lần chạy theo lịch:
 1. Đọc `phieu` (db_query) các phiếu `trang_thai` = `Chờ nhận` → lập phiếu trong `giao-viec/` (ghi `nguon: văn phòng ảo <id>`), rồi cập nhật phiếu trên trang: `trang_thai: Đang làm`, `ma_phieu: <mã repo>`. Phiếu giao cho `fri` = trưởng phòng tự tách việc.
 2. Phiếu có `tra_loi` mới → chuyển câu trả lời cho nhân viên, làm tiếp.
 3. Phiếu `Sếp đã duyệt` → làm bước sau duyệt (ví dụ chép lên ổ G), rồi `trang_thai: Xong`. Phiếu `Sếp trả lại` → hỏi sếp lý do nếu chưa rõ, giao làm lại.
