@@ -4,7 +4,17 @@ Trưởng phòng cập nhật file này khi có dự án mới hoặc đổi th�
 
 Gốc Drive: `G:\My Drive\00.WORK\`
 
-**Luật chung (sếp chốt 16/12/2026): làm trên ổ G.** Mọi phiếu ghi đường dẫn ổ G; nhân viên mở và lưu file trên ổ G. Bản ở ổ E (`E:\00.WORK\02. HOT\...`) chỉ là bản sao cũ, không làm trên đó.
+**Luật chung (sếp chốt 16/12/2026): làm trên ổ máy, chốt xong mới đồng bộ lên ổ G.**
+
+| Máy | Tên máy Windows | Gốc làm việc trên máy | Ghi chú |
+|---|---|---|---|
+| PC ? (cần sếp xác nhận HOT hay Bình) | DESKTOP-QP0H763 (user ADMIN) | `E:\00.WORK\02. HOT\` | Có SketchUp, Rhino, Blender nối Claude |
+| PC còn lại | (cần cập nhật) | (cần cập nhật) | |
+
+- **Bắt đầu phiếu:** so file trên máy với bản trên ổ G. Ổ G mới hơn thì chép về máy trước khi làm.
+- **Trong khi làm:** chỉ mở, sửa, lưu trên ổ máy. Phiếu ghi rõ làm trên máy nào.
+- **Chốt xong (QC đạt, sếp duyệt):** chép lên ổ G bằng script (skill chép file lên Drive), giữ tên phiên bản mới; bản cũ trên G chuyển vào `_cu`. Không bao giờ ghi đè bản trên G mới hơn bản trên máy.
+- **Một file chỉ một máy làm tại một thời điểm.** Hai máy cần cùng file thì trưởng phòng xếp hàng.
 
 | Dự án | Loại | Phase | Thư mục | Model mới nhất | Ghi chú |
 |---|---|---|---|---|---|
