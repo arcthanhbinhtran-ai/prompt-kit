@@ -98,3 +98,7 @@ Trên văn phòng ảo, trưởng phòng là mascot **Friday**. Mỗi lần sế
 3. Phiếu `Sếp đã duyệt` → làm bước sau duyệt (ví dụ chép lên ổ G), rồi `trang_thai: Xong`. Phiếu `Sếp trả lại` → hỏi sếp lý do nếu chưa rõ, giao làm lại.
 4. Khi nhân viên vướng: ghi `cau_hoi` lên phiếu trên trang (và trong phiếu repo). Khi QC đạt và cần sếp duyệt: `trang_thai: Chờ sếp duyệt`.
 Trạng thái dùng trên trang: Chờ nhận · Đang làm · Vướng · Chờ kiểm tra · Chờ sếp duyệt · Sếp đã duyệt · Sếp trả lại · Xong.
+
+## 12. Tiến độ dự án trên văn phòng ảo
+
+Sau **mỗi lần** nhận việc, chia việc, QC, duyệt hay họp, Friday cập nhật tài liệu `du_an/<MÃ>` trong kho của văn phòng ảo (db_write `set`), gồm: `buoc_hien_tai` (đang tới đâu, 1–2 câu), `tien_do` (0–100, nếu đo được), `tien_do_mo_ta` (đo bằng gì, ví dụ "3/9 mục feedback"), `viec_tiep`, `can_sep` (việc sếp phải làm, hoặc "Không có"), `may`, `cap_nhat_luc` (giờ UTC ISO). Sếp mở văn phòng ảo là thấy dự án nào đang tới đâu mà không cần hỏi.
