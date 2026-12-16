@@ -68,3 +68,42 @@ Ghi nhận thêm (ngoài phạm vi, chưa sửa):
 
 ## 4. Câu hỏi
 Xem mục **Câu hỏi** trong phiếu `261216-LTH-02-sua-tag.md`.
+
+## Lần 2 (sau QC trả lại lần 1 + quyết định sếp "Bổ sung 11:04")
+
+- Model: `E:\00.WORK\02. HOT\LTH\161226 - LTH 21.1.skp` – lưu 16/12 11:07:19 (`modified? = false`). Bản 21.0 không bị mở, không bị ghi (mtime vẫn 09:45:53).
+- Script: `hot-office/giao-viec/261216-LTH-02-sua-tag-lan2.rb` (module `HOT_LTH02B`: `tim_canh`, `sua`, `kiem_canh`, `dem`, `luu`). Mọi sửa nằm trong một `start_operation` / `commit_operation` ("LTH02 lan 2"). Đổi tên bằng `layer.name=`, tìm tag bằng `casecmp`.
+
+### 1. Ba lỗi QC
+1. **Lưới `Group#53`**: `900 - GRID` → `930 - GRID 3000`. Lưới hiện lại ở Scene 1, 2, 3, 5, 6, 7, 12, đúng như trước lần 1.
+2. **3 tag có dấu trong `NamO Door`**: đổi tên, không xoá rồi tạo lại. `Cửa - Khung` → `Cua - Khung`, `Cửa - Kính` → `Cua - Kinh`, `Cửa - Phụ kiện` → `Cua - Phu kien`. Em không gộp về Untagged vì 3 tag này đang có đối tượng và đang dùng cho cửa; đổi tên thì giữ nguyên đối tượng và cách bật/tắt.
+3. **Cạnh mà `fix_shared_edges` lần 1 đặt về Untagged**
+   - Cách đếm: em không mở 21.0. Em chép `161226 - LTH 21.1.skb` (bản SketchUp lưu sau bước A lần 1, trước bước B) sang `%TEMP%\LTH02_tam_skb.skp`, mở tạm bản sao đó rồi chạy lại đúng điều kiện của `fix_shared_edges`. Bản sao khớp trạng thái sau bước A: 123 tag, 11 Untagged cấp ngoài, 903 mặt/cạnh trên tag. Sau đó em mở lại 21.1.
+   - Kết quả: **250 cạnh, tất cả thuộc `000 - AROUND`**, không có cạnh của tag nào khác. Theo definition: Group#444 62 · Group#482 62 · Component#23 50 · Component#24 41 · Group#447 33 · Group#448 2. Cộng 33 cạnh của bản tách `Group#2358` (tách từ Group#447) thì đủ **283**, khớp lần 1.
+   - Kiểm trên 21.1: tìm theo `persistent_id`, thấy đủ 250 cạnh và cả 250 vẫn Untagged. `000 - AROUND` bật ở cả 17 scene, nên **không có cạnh nào mới hiện ra ở scene nào**. Không có cạnh từ tag 001, 900, 930, 960, 975, 990, 991, 993. Không cần trả lại tag.
+
+### 2. Quyết định của sếp đã áp
+| Câu | Đối tượng | Trước → Sau | Hiển thị theo scene |
+|---|---|---|---|
+| 2 | Group#479 | để nguyên trên `990 - HIDE` | ẩn ở cả 17 scene (đúng ý sếp) |
+| 3 | `CABIN TACH - san tang 1` (Component#440) | `019 - 1ST floor` → `014 - 1ST finished` | 014 bật ở cả 17 scene, không đổi |
+| 4 | `ĐỊNH VỊ TRỤC` ×3 | Untagged → `201 - Axis` (tag mới, tạo ở gốc, đang bật) | hiện ở cả 17 scene, không đổi |
+| 5 | Component#445 BAN TACH TANG | Untagged → `020 - 2ND` | 020 bật ở cả 17 scene, không đổi |
+| 6 | Group#134 (mặt nền 625 × 603 m) | Untagged → `001 - GROUND` | **trước hiện ở cả 17 scene, nay ẩn ở cả 17 scene**, vì 001 tắt ở mọi scene |
+| 7 | Group#65 | Untagged → `990 - HIDE` | vốn đã ẩn (hidden), không đổi |
+| 7 | Component#414 | Untagged → `990 - HIDE` | **trước hiện, nay ẩn ở cả 17 scene** (đúng ý "HIDE") |
+| 189 | tag | `189 - Water in` → `189 - Water interior` (đổi tên) | không đổi |
+
+- Câu 1, 9, 10: không làm gì. Câu 8: 4 tấm 25 mm (Group#579, #581, #582, #584) chưa gắn tag, chờ trưởng phòng chụp ảnh.
+- **Cần sếp xem:** sau câu 6, mặt nền Group#134 bị ẩn ở mọi scene. Hai cách xử lý: (A) giữ như vậy, nếu mặt nền không cần ra hình; (B) bật `001 - GROUND` ở các scene cần mặt nền. Em chưa đổi cách bật/tắt scene nào.
+
+### 3. Số liệu sau lần 2
+| Chỉ số | Sau lần 1 | Sau lần 2 |
+|---|---|---|
+| Tổng tag (không kể Untagged) | 123 | 124 (+`201 - Axis`) |
+| Group/component cấp ngoài cùng | 96 | 96 |
+| … trong đó Untagged | 11 | 4 (Group#579, #581, #582, #584 – câu 8) |
+| Mặt/cạnh nằm trên tag | 111 | 111 (110 REF + 1 `152 - Open` trong definition không đặt) |
+
+- File tạm (không thuộc dự án, có thể xoá): `%TEMP%\LTH02_tam_skb.skp` và `%TEMP%\LTH02_canh_fix_shared_edges.json`.
+- Lưu ý: SketchUp đã ghi đè `161226 - LTH 21.1.skb` bằng bản 21.1 trước lần 2.

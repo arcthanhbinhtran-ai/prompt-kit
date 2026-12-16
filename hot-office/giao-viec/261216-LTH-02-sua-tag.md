@@ -4,7 +4,7 @@ du_an: LTH
 nguoi_lam: nv-mo-hinh
 may: PC Bình
 phan_mem: SketchUp
-trang_thai: Đang làm
+trang_thai: Chờ kiểm tra
 can_phan_bien: không
 han: 2026-12-16
 so_lan_tra_lai: 1
@@ -48,6 +48,7 @@ Sửa tag model LTH theo báo cáo 261216-LTH-01 và các quyết định trong 
 - `E:\00.WORK\02. HOT\LTH\161226 - LTH 21.1.skp` (đã lưu 16/12 10:56)
 - Script: `hot-office/giao-viec/261216-LTH-02-sua-tag.rb`
 - Báo cáo: `giao-viec/261216-LTH-02-bao-cao.md`
+- Lần 2: 21.1 lưu lại 16/12 11:07:19; script `hot-office/giao-viec/261216-LTH-02-sua-tag-lan2.rb`; báo cáo mục "## Lần 2"
 
 ## Kết quả kiểm tra
 QC 2026-12-16: TRẢ LẠI
