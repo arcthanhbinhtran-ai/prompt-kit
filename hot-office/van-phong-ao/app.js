@@ -192,4 +192,8 @@ function projDetail(){const d=duan[cur.id];detail.replaceChildren();
  for(const k of op){const it=el('div','tk');const h=el('div','tk-h');const who=(people.find(p=>p.id===k.nguoi_lam)||{}).name||k.nguoi_lam;h.append(el('strong',null,k.job),el('span','tk-st st-'+(STATE_OF[k.trang_thai]??'idle'),k.trang_thai));it.append(h,el('p','tk-m',who+' · '+(k.ma_phieu||k.id)+(k.han?' · hạn '+k.han:'')));it.style.cursor='pointer';it.onclick=()=>pick(k.nguoi_lam);box.append(it);}
  detail.append(box);}
 (async()=>{for(let i=0;i<40&&!db;i++)await new Promise(r=>setTimeout(r,250));if(!db)return;
- db.collection('du_an').onSnapshot(s=>{duan={};s.docs.forEach(d=>duan[d.id]=d.data());drawProjects();if(sel==='proj'&&!detail.contains(document.activeElement))projDetail();},()=>{});})();
+ db.collection('du_an').onSnapshot(s=>{duan={};s.docs.forEach(d=>duan[d.id]=d.data());syncProjects();drawProjects();if(sel==='proj'&&!detail.contains(document.activeElement))projDetail();},()=>{});})();
+
+function syncProjects(){for(const [id,d] of Object.entries(duan)){if(!/^[A-Z0-9_-]{2,12}$/.test(id))continue;let p=projects.find(x=>x.id===id);
+ if(!p){const idle=T('idle','Rảnh','Chưa có việc','Friday chưa chia việc.','—','Chờ Friday');p={id,name:d.ten||id,phase:d.giai_doan||'',real:true,goal:'',copy:'',out:'—',decide:'—',tasks:Object.fromEntries(ORDER.map(r=>[r,idle]))};projects.push(p);}
+ else{if(d.ten)p.name=d.ten;if(d.giai_doan)p.phase=d.giai_doan;}}}
