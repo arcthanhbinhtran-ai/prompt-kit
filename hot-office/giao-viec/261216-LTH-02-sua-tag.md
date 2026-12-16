@@ -7,7 +7,7 @@ phan_mem: SketchUp
 trang_thai: Đang làm
 can_phan_bien: không
 han: 2026-12-16
-so_lan_tra_lai: 0
+so_lan_tra_lai: 1
 nguon: họp 261216-hop-LTH
 ---
 
@@ -33,5 +33,29 @@ Sửa tag model LTH theo báo cáo 261216-LTH-01 và các quyết định trong 
 - [ ] Bản 21.0 không bị sửa
 
 ## Câu hỏi
+1. Tên tag cha móng: em đặt `310 - FOUNDATION` (số tròn → VIẾT HOA như `320 - STEEL FRAME`). (A) giữ `310 - FOUNDATION`; (B) đổi thành `310 - Foundation` như ví dụ khi giao.
+2. `Group#479` (20,5 × 7,2 × 1,35 m, trong `Component#82` / BAN TACH TANG) chuyển từ `HIDE` (đang bật) sang `990 - HIDE` (đang tắt) nên nay bị ẩn ở cả 17 scene. (A) đúng ý – để ẩn; (B) cần hiện → chuyển sang tag nội dung đúng (nhờ chỉ tag).
+3. `CABIN TACH - san tang 1` (chứa sàn hoàn thiện 018 + khung sàn) em gắn `019 - 1ST floor`. (A) giữ 019; (B) đổi `014 - 1ST finished` (tag cha của 018).
+4. Trục `ĐỊNH VỊ TRỤC` ×3 (cấp ngoài cùng, Untagged): (A) `201 - Axis`; (B) `900 - GRID`.
+5. `Component#445 - BAN TACH TANG` (khối tách tầng, chứa lẫn 020/005/006/028): (A) `020 - 2ND`; (B) `990 - HIDE` nếu chỉ là bản trình bày tách tầng.
+6. Group#134 (mặt phẳng 625 × 603 m ở cao độ 0): (A) `001 - GROUND`; (B) `000 - AROUND`.
+7. Group#65 (đang ẩn, 2 group lớn) và Component#414 (2 tấm 25 × 37,5 m trên 020): (A) `990 - HIDE`; (B) xoá / chuyển vào phiếu dọn riêng.
+8. 4 tấm dày 25 mm Group#579, #581, #582, #584 (z 7050–10187, không vật liệu): là gì? (A) cửa → `161 - Door`/`163 - Window`; (B) vách → tag tường tầng tương ứng.
+9. Thép lồng còn Untagged bên trong khung cabin (ví dụ `Component#277` 50x100, `Component#303`, `Component#15`) và 2 bản `Component#336` đang mang `017 - 1ST wall frame`: (A) mở phiếu mới gắn tag từng thanh theo tiết diện 321–334; (B) để nguyên.
+10. 1 mặt trên `152 - Open` nằm trong definition không được đặt (Group#590) và các definition thừa: (A) purge model ở phiếu sau; (B) để nguyên.
+
+## Đầu ra đã làm
+- `E:\00.WORK\02. HOT\LTH\161226 - LTH 21.1.skp` (đã lưu 16/12 10:56)
+- Script: `hot-office/giao-viec/261216-LTH-02-sua-tag.rb`
+- Báo cáo: `giao-viec/261216-LTH-02-bao-cao.md`
 
 ## Kết quả kiểm tra
+QC 2026-12-16: TRẢ LẠI
+Lỗi: 1) `Group#53` (lưới, 544 nét trên `930 - GRID 3000`) – gắn `900 - GRID`, tag này tắt ở cả 17 scene → lưới **mất ở Scene 1, 2, 3, 5, 6, 7, 12** (trước đây group Untagged, 930 bật ở 7 scene này). Trái với "hiển thị không đổi" – gắn `930 - GRID 3000` cho group (đúng nội dung, hiện/ẩn giữ y như cũ).
+      2) Mục 2 biên bản chưa xong – còn 3 tag có dấu trong thư mục `NamO Door`: `Cửa - Khung` (4 đối tượng), `Cửa - Kính` (1), `Cửa - Phụ kiện` (2) – đổi tên không dấu (vd. `Cua - Khung`) bằng `layer.name=`, hoặc nếu là tag plugin tự sinh thì gộp về Untagged theo quy tắc 4.7; ghi rõ cách chọn trong báo cáo.
+      3) Báo cáo – `fix_shared_edges` chạy cho mọi definition nhưng báo cáo chỉ nêu 283 cạnh của `000 - AROUND` – bổ sung số cạnh đã đặt Untagged theo từng tag cũ; nếu có cạnh từ tag đang tắt ở scene (001, 900, 930, 960, 975, 990, 991, 993) thì nêu rõ vì cạnh đó nay hiện.
+Đã đúng: mục 1, 3, 7, 8 (tag mới/đổi tên/xoá khớp; 034, 044 có, ở gốc); 8 group cấp ngoài mang đúng tag ghi trong báo cáo; `310 - FOUNDATION` viết HOA đúng luật (số tròn HOA – bảng 4.7, trang DAI SO); 283 cạnh của 000 về Untagged đúng luật (mặt/cạnh để Untagged) và không đổi hiển thị (000 bật ở cả 17 scene); bản 21.0 mtime 2026-12-16 09:45:53, không bị ghi đè.
+Số kiểm lại (21.1, modified? = false trước/sau khi soát): 123 tag · 11/96 cấp ngoài Untagged · 111 mặt/cạnh trên tag (110 REF + 1 `152 - Open` trong definition không đặt) – khớp báo cáo.
+Chưa so được: `Group#479` – tag `HIDE` đã xoá ở 21.1, không mở 21.0 (sẽ đổi model đang mở) nên chưa biết trước đây HIDE có ẩn ở scene nào. Nay `990 - HIDE` ẩn ở cả 17 scene → chờ sếp chốt câu hỏi 2.
+Sếp cần chốt thêm: `189` trong bảng quy tắc 4.7 đang là `189 - Plumbing 3` – biên bản đặt `189 - Water in`, cần đưa vào phiếu 03 (hiện phiếu 03 chỉ ghi mục 3, 5, 6).
+
