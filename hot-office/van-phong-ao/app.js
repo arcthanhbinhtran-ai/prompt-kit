@@ -6,15 +6,23 @@ const chatA=(u,t)=>{const A=document.createElement('a');A.className='drive';A.hr
 // Văn phòng ảo HOT – bản thử 03. Dựa trên mẫu M5 2.5D (Mascot Edition).
 // Dữ liệu LTH lấy từ phiếu thật trong repo prompt-kit/hot-office (16/12/2026). Các dự án khác là dữ liệu mẫu.
 
-const people=[
+const ALL=[
 {id:'fri',name:'Friday',role:'Trưởng phòng AI',short:'Trưởng phòng',x:6.9,y:2.2,c:'#c9d999',prop:'agenda'},
 {id:'tung',name:'Tùng',role:'NV Mô hình · SketchUp',short:'Mô hình',x:1.55,y:2.45,c:'#d7a779',prop:'blocks'},
 {id:'teo',name:'Tèo',role:'NV Bản vẽ · hồ sơ',short:'Bản vẽ',x:1.55,y:5.45,c:'#9dbddc',prop:'plan'},
 {id:'ti',name:'Tí',role:'NV Phối cảnh · render',short:'Phối cảnh',x:3.6,y:7.35,c:'#b8a3d4',prop:'screens'},
 {id:'na',name:'Na',role:'NV Kiểm tra · QC',short:'Kiểm tra',x:7,y:6.05,c:'#8fc7b6',prop:'checks'},
 {id:'bap',name:'Bắp',role:'NV Ngoại giao · công văn',short:'Ngoại giao',x:4.45,y:1.34,c:'#d3bc8a',prop:'shelf'},
-{id:'kien',name:'Kiến',role:'NV Phản biện',short:'Phản biện',x:5.55,y:7.55,c:'#e3907a',prop:'agenda'}];
-const files={fri:'friday',tung:'tung',teo:'teo',ti:'ti',na:'na',bap:'bap',kien:'kien'};
+{id:'kien',name:'Kiến',role:'NV Phản biện',short:'Phản biện',x:5.55,y:7.55,c:'#e3907a',prop:'agenda'},
+{id:'xoai',room:'qh',name:'Xoài',role:'NV Danh mục cây · đối chiếu báo giá',short:'Danh mục cây',x:1.55,y:2.45,c:'#f2c14e',prop:'shelf'},
+{id:'mit',room:'qh',name:'Mít',role:'NV View · xuất góc nhìn SketchUp',short:'View SketchUp',x:1.55,y:5.45,c:'#b9c44a',prop:'blocks'},
+{id:'oi',room:'qh',name:'Ổi',role:'NV Phối cây · Canva',short:'Phối cây',x:3.6,y:7.35,c:'#9ccf6a',prop:'screens'},
+{id:'man',room:'qh',name:'Mận',role:'NV Mặt bằng cây · bản vẽ cảnh quan',short:'Mặt bằng cây',x:4.45,y:1.34,c:'#b35a7a',prop:'plan'},
+{id:'khe',room:'qh',name:'Khế',role:'NV Kiểm tra · đúng loài, đủ số',short:'Kiểm tra',x:7,y:6.05,c:'#e8d45a',prop:'checks'}];
+ALL.forEach(o=>{if(!o.room)o.room=o.id==='fri'?'all':'kt';});
+const ROOMS={kt:'Phòng Kiến trúc',qh:'Phòng Quy hoạch'};
+let room='kt',people=ALL.filter(o=>o.room==='all'||o.room===room);
+const files={fri:'friday',tung:'tung',teo:'teo',ti:'ti',na:'na',bap:'bap',kien:'kien',xoai:'xoai',mit:'mit',oi:'oi',man:'man',khe:'khe'};
 const asset=(id)=>window.M5_ASSETS?.[id]||'assets/characters/'+files[id]+'.svg';
 
 // ---------- dữ liệu dự án ----------
@@ -35,7 +43,10 @@ const SAMPLE={
  ythuong:['Lập khung hồ sơ ý tưởng','Dựng khối ý tưởng','Sơ đồ phân khu và giao thông','Phối cảnh ý tưởng','Soát bố cục trang A3','Thu thập tài liệu chủ đầu tư','Phản biện ý đồ thiết kế'],
  thuyetminh:['Dàn ý thuyết minh','Mô hình khối tổng thể','Bản đồ và sơ đồ minh họa','Phối cảnh chim bay','Soát số liệu và quy chuẩn','Liên hệ chủ đầu tư về số liệu','Phản biện các chỉ tiêu']};
 const ORDER=['fri','tung','teo','ti','na','bap','kien'];
-function sampleTasks(type,code){const jobs=SAMPLE[type];const st=[['wait','Chờ quyết định · mẫu'],['','Đang làm · mẫu'],['','Đang làm · mẫu'],['idle','Sẵn sàng · mẫu'],['','Đang làm · mẫu'],['idle','Sẵn sàng · mẫu'],['idle','Sẵn sàng · mẫu']];const o={};ORDER.forEach((id,i)=>{o[id]=T(st[i][0],st[i][1],jobs[i]+' · '+code,'Đầu việc minh họa cho vai này ở dự án '+code+'. Chưa nối phiếu giao việc thật.','Đầu ra mẫu','Chờ phiếu thật');});return o;}
+const QH=['xoai','mit','oi','man','khe'];
+const QH_JOBS=['Đối chiếu loài cây với báo giá cảnh quan','Xuất view chuẩn từ SketchUp','Phối cây lên phối cảnh bằng Canva','Mặt bằng vị trí cây','Soát đúng loài, đủ số lượng'];
+const QH_ST=[['','Đang làm · mẫu'],['idle','Sẵn sàng · mẫu'],['','Đang làm · mẫu'],['idle','Sẵn sàng · mẫu'],['idle','Sẵn sàng · mẫu']];
+function sampleTasks(type,code){const jobs=SAMPLE[type];const st=[['wait','Chờ quyết định · mẫu'],['','Đang làm · mẫu'],['','Đang làm · mẫu'],['idle','Sẵn sàng · mẫu'],['','Đang làm · mẫu'],['idle','Sẵn sàng · mẫu'],['idle','Sẵn sàng · mẫu']];const o={};ORDER.forEach((id,i)=>{o[id]=T(st[i][0],st[i][1],jobs[i]+' · '+code,'Đầu việc minh họa cho vai này ở dự án '+code+'. Chưa nối phiếu giao việc thật.','Đầu ra mẫu','Chờ phiếu thật');});QH.forEach((id,n)=>{o[id]=T(QH_ST[n][0],QH_ST[n][1],QH_JOBS[n]+' · '+code,'Đầu việc minh họa cho phòng Quy hoạch.','Theo vai','Chờ phiếu thật');});return o;}
 
 const projects=[
  {id:'LTH',name:'LTH Cabin',phase:'Phase 3 · Hồ sơ thi công',model:'cabin',real:true,goal:'Dọn tag model 21.1 trước khi ra tiếp Phase 3',copy:'Vòng thí điểm đầu tiên của văn phòng AI: kiểm tag, sửa tag, QC hai lần, sếp chốt qua họp.',out:'Model 21.1 sạch tag; hồ sơ 148 tờ',decide:'Duyệt bản 21.1 để chép lên ổ G',tasks:LTH_TASKS},
@@ -49,7 +60,8 @@ const projects=[
  {id:'BVLD',name:'BV Lâm Đồng',phase:'Thuyết minh quy hoạch',type:'thuyetminh'},
  {id:'HPH',name:'Hồng Phú DLST',phase:'Hồ sơ ý tưởng',type:'ythuong'},
  {id:'TTHC',name:'TTHC Nghệ An',phase:'Thi tuyển · panel A1',type:'thuyetminh'}];
-projects.forEach(p=>{if(!p.tasks){p.tasks=sampleTasks(p.type,p.id);p.goal='Đầu việc minh họa';p.copy='Dự án chưa nối phiếu giao việc thật. Chọn một vai để xem đầu việc mẫu.';p.out='Theo từng vai';p.decide='Chưa có';}});
+projects.forEach(p=>{p.room=p.type==='canhquan'?'qh':'kt';});
+projects.forEach(p=>{if(p.tasks&&!p.tasks.xoai)QH.forEach(id=>p.tasks[id]=T('idle','Không thuộc phòng','—','Dự án thuộc phòng Kiến trúc.','—','—'));if(!p.tasks){p.tasks=sampleTasks(p.type,p.id);p.goal='Đầu việc minh họa';p.copy='Dự án chưa nối phiếu giao việc thật. Chọn một vai để xem đầu việc mẫu.';p.out='Theo từng vai';p.decide='Chưa có';}});
 let cur=projects[0];
 
 // ---------- vẽ sa bàn ----------
@@ -81,7 +93,7 @@ const [mx,my]=p(x+.86,y+1.14,.015);
 add(g,'ellipse',{cx:mx,cy:my-2,rx:19,ry:7,fill:'#231d1c',opacity:.34});
 add(g,'image',{x:mx-30,y:my-73,width:60,height:75,href:asset(o.id),class:'mascot'});
 const t=eff(o.id);if(t.state==='wait'){add(g,'circle',{cx:mx+20,cy:my-70,r:7,fill:'#efb682',stroke:'#2b2420','stroke-width':1.5});add(g,'text',{x:mx+20,y:my-66,'text-anchor':'middle','font-size':11,'font-weight':900,fill:'#2b2420'}).textContent='!';}
-const namePos={fri:[30,-70],tung:[-33,-68],teo:[-34,-60],ti:[-31,-64],na:[32,-65],bap:[31,-65],kien:[34,-62]}[o.id];
+const namePos={fri:[30,-70],tung:[-33,-68],teo:[-34,-60],ti:[-31,-64],na:[32,-65],bap:[31,-65],kien:[34,-62],xoai:[-33,-68],mit:[-34,-60],oi:[-31,-64],man:[31,-65],khe:[32,-65]}[o.id];
 labelAt(o.id,o.name,mx+namePos[0],my+namePos[1]);}
 function cabin(){const g=on(add(world,'g',{}),'proj','Mô hình '+cur.name),x=3.76,y=3.82;
 poly(g,[[x-.26,y-.28,.01],[x+2.01,y-.28,.01],[x+2.01,y+1.84,.01],[x-.26,y+1.84,.01]],'#4f4939',{opacity:.19});
@@ -106,11 +118,11 @@ const things=[...people,{id:'proj',x:4.58,y:4.65}].sort((a,b)=>(a.x+a.y)-(b.x+b.
 
 // ---------- cột trái, chi tiết ----------
 let pq='',pOther=false;
-function pBtn(pr){const b=document.createElement('button');b.type='button';b.className='project';b.setAttribute('aria-pressed',String(pr===cur));const mini=document.createElement('span');mini.className='mini';mini.textContent=pr.id.slice(0,4);const s=document.createElement('span');const st=document.createElement('strong');st.textContent=pr.name;const m=document.createElement('span');m.className='muted';m.textContent=pr.phase;const ps=prjStatus(pr);const ln=document.createElement('span');ln.className='pst pst-'+ps.tone;ln.textContent=ps.text;s.append(st,m,ln);b.append(mini,s);b.addEventListener('click',()=>{cur=pr;render('proj');});return b;}
+function pBtn(pr){const b=document.createElement('button');b.type='button';b.className='project';b.setAttribute('aria-pressed',String(pr===cur));const mini=document.createElement('span');mini.className='mini';mini.textContent=pr.id.slice(0,4);if(pr.room!==room)mini.title=ROOMS[pr.room];const s=document.createElement('span');const st=document.createElement('strong');st.textContent=pr.name;const m=document.createElement('span');m.className='muted';m.textContent=pr.phase;const ps=prjStatus(pr);const ln=document.createElement('span');ln.className='pst pst-'+ps.tone;ln.textContent=ps.text;s.append(st,m,ln);b.append(mini,s);b.addEventListener('click',()=>{cur=pr;if(pr.room!==room)setRoom(pr.room,true);render('proj');});return b;}
 function pRank(pr){const t=prjStatus(pr).tone;return t==='wait'?0:t==='run'?1:t==='idle'?2:3;}
 function pTime(pr){const d=duan[pr.id];let t=d&&d.cap_nhat_luc||'';for(const k of tickets)if(k.du_an===pr.id&&(k.tao_luc||'')>t)t=k.tao_luc;return t;}
 function drawProjects(){const q=pq.trim().toLowerCase();const groups=[['Cần anh',[]],['Đang làm',[]],['Đã theo dõi',[]],['Dự án khác',[]]];
- for(const pr of projects){if(q&&!(pr.id+' '+pr.name+' '+pr.phase).toLowerCase().includes(q))continue;groups[pRank(pr)][1].push(pr);}
+ for(const pr of projects){if(!q&&pr.room!==room)continue;if(q&&!(pr.id+' '+pr.name+' '+pr.phase).toLowerCase().includes(q))continue;groups[pRank(pr)][1].push(pr);}
  for(const g of groups)g[1].sort((a,b)=>pTime(b).localeCompare(pTime(a))||a.id.localeCompare(b.id));
  const out=[];for(const [i,[name,list]] of groups.entries()){if(!list.length)continue;const isOther=i===3,open=!isOther||q||pOther||list.includes(cur);
   const h=document.createElement(isOther?'button':'p');h.className='pgrp'+(isOther?' pgrp-btn':'');h.textContent=name+' ('+list.length+')'+(isOther?(open?' ▴':' ▾'):'');
@@ -129,14 +141,14 @@ if(!o){projDetail();return;}
 const t=eff(o.id);
 detail.innerHTML='<img class="hero" alt="" src="'+asset(o.id)+'"><p class="eyebrow">'+esc(o.role)+' · '+esc(cur.id)+'</p><h2>'+esc(o.name)+'</h2><p class="muted">'+badge+'</p><span class="badge"><span class="dot '+t.state+'"></span>'+esc(t.status)+'</span><h3>'+esc(t.job)+'</h3><p class="copy">'+esc(t.desc)+'</p><div class="spec"><div><strong>Đầu ra</strong>'+esc(t.out)+'</div><div><strong>Bước tiếp theo</strong>'+esc(t.next)+'</div></div><button type="button" class="back">Về dự án '+esc(cur.id)+'</button>';
 detail.querySelector('.back').addEventListener('click',()=>pick('proj'));liveDetail(o);}
-function render(sel){drawProjects();drawCrew();drawScene();document.querySelector('#scene-title').textContent='Phòng làm việc · '+cur.name;document.querySelector('#source').textContent=cur.real?'Theo phiếu trong repo, cập nhật tay':'Dữ liệu minh họa';document.querySelector('#foot').textContent=cur.real?'LTH: trạng thái lấy từ phiếu giao việc thật ngày 16/12/2026, chưa tự cập nhật. Các dự án khác là dữ liệu minh họa.':'Dự án này đang dùng dữ liệu minh họa, chưa nối phiếu giao việc thật.';pick(sel);}
+function render(sel){if(cur.room!==room)setRoom(cur.room,true);drawRooms();drawProjects();drawCrew();drawScene();document.querySelector('#scene-title').textContent=ROOMS[room]+' · '+cur.name;document.querySelector('#source').textContent=cur.real?'Theo phiếu trong repo, cập nhật tay':'Dữ liệu minh họa';document.querySelector('#foot').textContent=cur.real?'LTH: trạng thái lấy từ phiếu giao việc thật ngày 16/12/2026, chưa tự cập nhật. Các dự án khác là dữ liệu minh họa.':'Dự án này đang dùng dữ liệu minh họa, chưa nối phiếu giao việc thật.';pick(sel);}
 
 // ---------- giao việc qua văn phòng ảo (lưu chung, trưởng phòng AI đọc) ----------
 let db=null,tickets=[],dbState='wait';
 const ACTIVE=k=>!['Xong','Huỷ'].includes(k.trang_thai);
 const STATE_OF={'Chờ nhận':'wait','Vướng':'wait','Chờ sếp duyệt':'wait','Đang làm':'','Chờ kiểm tra':'','Sếp đã duyệt':'idle','Sếp trả lại':'wait'};
 function mine(id){return tickets.filter(k=>k.nguoi_lam===id&&(id!=='fri'||k.du_an===cur.id)).sort((a,b)=>(ACTIVE(b)-ACTIVE(a))||(b.tao_luc||'').localeCompare(a.tao_luc||''));}
-function eff(id){const base=cur.tasks[id];const k=mine(id).find(ACTIVE);if(!k)return id==='fri'?(cur.real?T('idle','Không có phiếu mở','Không có phiếu đang mở ở '+cur.id,'Mọi phiếu của dự án đã xong. Giao việc mới ở ô bên dưới.','—','Chờ sếp giao việc'):base):T('idle','Rảnh','Chưa có việc','Friday chưa chia việc nào cho '+(people.find(p=>p.id===id)||{}).name+'.','—','Chờ Friday chia việc');
+function eff(id){const base=cur.tasks[id];const k=mine(id).find(ACTIVE);if(!k)return id==='fri'?(cur.real?T('idle','Không có phiếu mở','Không có phiếu đang mở ở '+cur.id,'Mọi phiếu của dự án đã xong. Giao việc mới ở ô bên dưới.','—','Chờ sếp giao việc'):base):T('idle','Rảnh','Chưa có việc','Friday chưa chia việc nào cho '+(ALL.find(p=>p.id===id)||{}).name+'.','—','Chờ Friday chia việc');
  const st=k.cau_hoi&&!k.tra_loi?'Vướng':k.trang_thai;
  return T(STATE_OF[st]??'',st,(id==='fri'?'':k.du_an+' · ')+k.job,k.mo_ta||(id==='fri'?'Phiếu sếp giao trên văn phòng ảo.':'Việc Friday chia.'),k.dau_ra||'—',k.cau_hoi&&!k.tra_loi?'Chờ sếp trả lời câu hỏi':st==='Chờ nhận'?'Friday nhận phiếu ở lần chạy kế tiếp':(id==='fri'?'Báo sếp khi xong':'Báo Friday khi xong'));}
 const fmt=t=>{try{const d=new Date(t);if(!t||isNaN(d))return '—';return d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch{return ''}};
@@ -179,7 +191,7 @@ function fillList(o,list){list.replaceChildren();const ks=mine(o.id);
    no.onclick=async()=>{ok.disabled=no.disabled=true;try{await db.doc('phieu/'+k.id).update({trang_thai:'Sếp trả lại',duyet_luc:new Date().toISOString()});}catch{ok.disabled=no.disabled=false;}};
    r.append(ok,no);it.append(r);}
   list.append(it);}}
-function refreshLive(){drawProjects();drawCrew();drawScene();document.querySelectorAll('[data-member]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.member===sel)));document.querySelectorAll('.label').forEach(x=>x.classList.toggle('selected',x.dataset.id===sel));
+function refreshLive(){drawRooms();drawProjects();drawCrew();drawScene();document.querySelectorAll('[data-member]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.member===sel)));document.querySelectorAll('.label').forEach(x=>x.classList.toggle('selected',x.dataset.id===sel));
  const n=tickets.filter(k=>k.trang_thai==='Chờ nhận').length,w=tickets.filter(k=>k.trang_thai==='Chờ sếp duyệt'||(k.cau_hoi&&!k.tra_loi)).length;
  document.querySelector('#inbox').textContent=n||w?('Chờ nhận '+n+' · Chờ anh '+w):'Không có việc chờ';
  const o=people.find(x=>x.id===sel);const list=document.querySelector('#tk-list');
@@ -225,13 +237,14 @@ function projDetail(){const d=duan[cur.id];detail.replaceChildren();
  else detail.append(el('p','copy','Friday chưa ghi tiến độ cho dự án này. Giao việc cho Friday ở dự án này để bắt đầu theo dõi.'));
  const op=openOf(cur.id);const box=el('div','live');box.append(el('h3',null,'Phiếu đang mở ('+op.length+')'));
  if(!op.length)box.append(el('p','hint','Không có phiếu đang mở.'));
- for(const k of op){const it=el('div','tk');const h=el('div','tk-h');const who=(people.find(p=>p.id===k.nguoi_lam)||{}).name||k.nguoi_lam;h.append(el('strong',null,k.job),el('span','tk-st st-'+(STATE_OF[k.trang_thai]??'idle'),k.trang_thai));it.append(h,el('p','tk-m',who+' · '+(k.ma_phieu||k.id)+(k.han?' · hạn '+k.han:'')));{const u=(chatLink(k.link_chat)||chatLink((chatsOf(duan[k.du_an]).find(c=>c.ten===k.chat)||chatsOf(duan[k.du_an]).find(c=>chatLink(c.link))||{}).link));if(u){const A=chatA(u,'Mở đoạn chat ↗');A.onclick=e=>e.stopPropagation();it.append(A);}}it.style.cursor='pointer';it.onclick=()=>pick(k.nguoi_lam);box.append(it);}
+ for(const k of op){const it=el('div','tk');const h=el('div','tk-h');const who=(ALL.find(p=>p.id===k.nguoi_lam)||{}).name||k.nguoi_lam;h.append(el('strong',null,k.job),el('span','tk-st st-'+(STATE_OF[k.trang_thai]??'idle'),k.trang_thai));it.append(h,el('p','tk-m',who+' · '+(k.ma_phieu||k.id)+(k.han?' · hạn '+k.han:'')));{const u=(chatLink(k.link_chat)||chatLink((chatsOf(duan[k.du_an]).find(c=>c.ten===k.chat)||chatsOf(duan[k.du_an]).find(c=>chatLink(c.link))||{}).link));if(u){const A=chatA(u,'Mở đoạn chat ↗');A.onclick=e=>e.stopPropagation();it.append(A);}}it.style.cursor='pointer';it.onclick=()=>pick(k.nguoi_lam);box.append(it);}
  detail.append(box);}
 (async()=>{for(let i=0;i<40&&!db;i++)await new Promise(r=>setTimeout(r,250));if(!db)return;
  db.collection('du_an').onSnapshot(s=>{duan={};s.docs.forEach(d=>duan[d.id]=d.data());syncProjects();drawProjects();if(sel==='proj'&&!detail.contains(document.activeElement))projDetail();},()=>{});})();
 
 function syncProjects(){for(const [id,d] of Object.entries(duan)){if(!/^[A-Z0-9_-]{2,12}$/.test(id))continue;let p=projects.find(x=>x.id===id);
- if(!p){const idle=T('idle','Rảnh','Chưa có việc','Friday chưa chia việc.','—','Chờ Friday');p={id,name:d.ten||id,phase:d.giai_doan||'',real:true,goal:'',copy:'',out:'—',decide:'—',tasks:Object.fromEntries(ORDER.map(r=>[r,idle]))};projects.push(p);}
+ if(!p){const idle=T('idle','Rảnh','Chưa có việc','Friday chưa chia việc.','—','Chờ Friday');p={id,name:d.ten||id,phase:d.giai_doan||'',real:true,goal:'',copy:'',out:'—',decide:'—',tasks:Object.fromEntries([...ORDER,...QH].map(r=>[r,idle])),room:'kt'};projects.push(p);}
+ if(d.phong==='qh'||d.phong==='kt')p.room=d.phong;
  else{if(d.ten)p.name=d.ten;if(d.giai_doan)p.phase=d.giai_doan;}}}
 
 // ---------- yêu cầu từ người được mời ----------
@@ -244,3 +257,8 @@ async function setName(span,uid){try{const ps=await userNs.profiles([uid]);span.
  db.collection('yeu_cau').onSnapshot(s=>{reqs={};s.docs.forEach(d=>reqs[d.id]=d.data());const n=Object.values(reqs).reduce((a,d)=>a+(d.ds||[]).filter(r=>!r.phieu).length,0);
   const ib=document.querySelector('#inbox');if(n&&isOwner)ib.textContent=ib.textContent.replace(/ · Yêu cầu mới \d+$/,'')+' · Yêu cầu mới '+n;
   if(sel==='fri'&&!detail.contains(document.activeElement))pick('fri');},()=>{});})();
+
+// ---------- phòng ----------
+function roomCount(r){return projects.filter(p=>p.room===r&&prjStatus(p).tone!=='none').length;}
+function drawRooms(){let t=document.querySelector('#rooms');if(!t){const h=document.querySelector('.scene-head');t=document.createElement('div');t.id='rooms';t.className='rooms';t.setAttribute('role','group');t.setAttribute('aria-label','Chọn phòng');h.after(t);}t.replaceChildren(...Object.entries(ROOMS).map(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='room';b.setAttribute('aria-pressed',String(k===room));const n=roomCount(k);b.textContent=v+(n?' · '+n:'');b.onclick=()=>{if(k!==room){setRoom(k);render('proj');}};return b;}));}
+function setRoom(r,keep){room=r;people=ALL.filter(o=>o.room==='all'||o.room===room);if(!keep&&cur.room!==room){const l=projects.filter(p=>p.room===room).sort((a,b)=>pRank(a)-pRank(b)||pTime(b).localeCompare(pTime(a)));if(l.length)cur=l[0];}}

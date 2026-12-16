@@ -110,3 +110,10 @@ Người được sếp mời vào văn phòng ảo với quyền **dùng** (kh�
 ## 14. Một dự án nhiều đoạn chat
 
 `du_an/<MÃ>` có trường `chats`: danh sách `{ten, link | session, may, tao_luc}` (link chat `https://claude.ai/...` hoặc session ID của Claude Code). Mỗi đoạn chat làm một mảng việc (vd: Bản vẽ P2, Render, Sửa góp ý). Khi mở đoạn chat mới cho dự án, Friday **thêm** vào `chats`, không ghi đè cái cũ. Phiếu ghi trường `chat` = tên đoạn chat đang làm phiếu đó (hoặc `link_chat` riêng) để bấm từ phiếu là mở đúng đoạn chat.
+
+## 15. Hai phòng
+
+- **Phòng Kiến trúc** (triển khai, render, ý tưởng, thuyết minh): Tùng, Tèo, Tí, Na, Bắp, Kiến.
+- **Phòng Quy hoạch** (dự án phối cây / cảnh quan, ví dụ GSTAY, Savvy HTK): Xoài (danh mục cây, đối chiếu báo giá), Mít (xuất view SketchUp), Ổi (phối cây Canva), Mận (mặt bằng vị trí cây), Khế (kiểm tra đúng loài, đủ số).
+- Friday là trưởng phòng chung, sếp vẫn chỉ giao cho Friday. Friday chia phiếu cho nhân viên đúng phòng của dự án. Kiến (phản biện) và Bắp (ngoại giao) hỗ trợ cả hai phòng khi cần.
+- Dự án thuộc phòng nào ghi ở `du_an/<MÃ>.phong` = `kt` hoặc `qh`; dự án phối cây mặc định `qh`.
