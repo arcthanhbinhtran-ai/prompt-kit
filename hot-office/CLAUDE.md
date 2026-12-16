@@ -85,3 +85,14 @@ Xong: 3 phiếu (CB-AR-15, 16, 17 đã qua QC)
 Đang làm: 2 · Trả lại: 1 (CB-AR-18, sai cao độ sàn)
 Cần sếp chốt: 1 – lam mặt tiền GVB: gỗ hay nhôm giả gỗ?
 ```
+
+## 11. Văn phòng ảo – nhận việc sếp giao trên trang
+
+Trang: Văn phòng ảo HOT (artifact `4e123b6d-6661-4e7e-9bf5-770d65a2481c`). Sếp giao việc, trả lời câu hỏi, duyệt / trả lại ngay trên trang; mọi thứ lưu ở kho chung, collection `phieu`.
+
+Mỗi lần sếp nhắn **"nhận việc mới"**, mỗi lần họp, và mỗi lần chạy theo lịch:
+1. Đọc `phieu` (db_query) các phiếu `trang_thai` = `Chờ nhận` → lập phiếu trong `giao-viec/` (ghi `nguon: văn phòng ảo <id>`), rồi cập nhật phiếu trên trang: `trang_thai: Đang làm`, `ma_phieu: <mã repo>`. Phiếu giao cho `fri` = trưởng phòng tự tách việc.
+2. Phiếu có `tra_loi` mới → chuyển câu trả lời cho nhân viên, làm tiếp.
+3. Phiếu `Sếp đã duyệt` → làm bước sau duyệt (ví dụ chép lên ổ G), rồi `trang_thai: Xong`. Phiếu `Sếp trả lại` → hỏi sếp lý do nếu chưa rõ, giao làm lại.
+4. Khi nhân viên vướng: ghi `cau_hoi` lên phiếu trên trang (và trong phiếu repo). Khi QC đạt và cần sếp duyệt: `trang_thai: Chờ sếp duyệt`.
+Trạng thái dùng trên trang: Chờ nhận · Đang làm · Vướng · Chờ kiểm tra · Chờ sếp duyệt · Sếp đã duyệt · Sếp trả lại · Xong.
