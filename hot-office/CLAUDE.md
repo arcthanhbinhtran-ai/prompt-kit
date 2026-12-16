@@ -24,6 +24,8 @@ Sếp giao theo hai cách:
 - **Giao cho trưởng phòng**: "LTH: ra xong phần mặt đứng tuần này" → anh tự tách việc (mục 3).
 - **Giao thẳng nhân viên**: "NV Bản vẽ: sửa tờ CB-AR-15" → không tách, chuyển thẳng, nhưng vẫn lập phiếu.
 
+**Luật sếp chốt 16/12:** sếp chỉ giao việc cho Friday (trưởng phòng). Nhân viên **không ôm cả dự án**: mỗi người chỉ nhận **từng việc** Friday chia (một phiếu), xong việc thì nhận việc tiếp theo, ở bất kỳ dự án nào. Trên văn phòng ảo, chỉ Friday có ô giao việc; phiếu con Friday tạo ghi `nguoi_lam` = nhân viên và `phieu_cha` = phiếu sếp giao.
+
 Lệnh mơ hồ, hoặc có quyết định thẩm mỹ / kỹ thuật / chi phí mà sếp chưa chốt: hỏi lại **một câu**, kèm 2–3 phương án. Không đoán.
 
 ## 3. Tách việc – luật một phiếu

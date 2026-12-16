@@ -116,10 +116,10 @@ function render(sel){drawProjects();drawCrew();drawScene();document.querySelecto
 let db=null,tickets=[],dbState='wait';
 const ACTIVE=k=>!['Xong','Huỷ'].includes(k.trang_thai);
 const STATE_OF={'Chờ nhận':'wait','Vướng':'wait','Chờ sếp duyệt':'wait','Đang làm':'','Chờ kiểm tra':'','Sếp đã duyệt':'idle','Sếp trả lại':'wait'};
-function mine(id){return tickets.filter(k=>k.du_an===cur.id&&k.nguoi_lam===id).sort((a,b)=>(b.tao_luc||'').localeCompare(a.tao_luc||''));}
-function eff(id){const base=cur.tasks[id];const k=mine(id).find(ACTIVE);if(!k)return base;
+function mine(id){return tickets.filter(k=>k.nguoi_lam===id&&(id!=='fri'||k.du_an===cur.id)).sort((a,b)=>(ACTIVE(b)-ACTIVE(a))||(b.tao_luc||'').localeCompare(a.tao_luc||''));}
+function eff(id){const base=cur.tasks[id];const k=mine(id).find(ACTIVE);if(!k)return id==='fri'?(cur.real?T('idle','Không có phiếu mở','Không có phiếu đang mở ở '+cur.id,'Mọi phiếu của dự án đã xong. Giao việc mới ở ô bên dưới.','—','Chờ sếp giao việc'):base):T('idle','Rảnh','Chưa có việc','Friday chưa chia việc nào cho '+(people.find(p=>p.id===id)||{}).name+'.','—','Chờ Friday chia việc');
  const st=k.cau_hoi&&!k.tra_loi?'Vướng':k.trang_thai;
- return T(STATE_OF[st]??'',st,k.job,k.mo_ta||'Phiếu giao từ văn phòng ảo.',k.dau_ra||base.out,k.cau_hoi&&!k.tra_loi?'Chờ sếp trả lời câu hỏi':st==='Chờ nhận'?'Trưởng phòng nhận phiếu ở lần chạy kế tiếp':base.next);}
+ return T(STATE_OF[st]??'',st,(id==='fri'?'':k.du_an+' · ')+k.job,k.mo_ta||(id==='fri'?'Phiếu sếp giao trên văn phòng ảo.':'Việc Friday chia.'),k.dau_ra||'—',k.cau_hoi&&!k.tra_loi?'Chờ sếp trả lời câu hỏi':st==='Chờ nhận'?'Friday nhận phiếu ở lần chạy kế tiếp':(id==='fri'?'Báo sếp khi xong':'Báo Friday khi xong'));}
 const fmt=t=>{try{const d=new Date(t);return d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch{return ''}};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
 function liveDetail(o){
@@ -127,9 +127,10 @@ function liveDetail(o){
  box.append(el('h3',null,'Phiếu giao việc'));
  const list=el('div','tk-list');list.id='tk-list';box.append(list);fillList(o,list);
  if(!db){box.append(el('p','hint',dbState==='off'?'Đăng nhập Claude để giao việc từ đây.':'Đang kết nối kho phiếu…'));detail.append(box);return;}
+ if(o.id!=='fri'){box.append(el('p','hint',o.name+' chỉ làm từng việc do Friday chia, ở bất kỳ dự án nào. Muốn giao việc, bấm Friday.'));detail.append(box);return;}
  const f=el('form','tk-form');
- const lab=el('label',null,o.id==='fri'?'Giao cho trưởng phòng tự chia việc':'Giao việc mới cho '+o.name);
- const ta=el('textarea');ta.required=true;ta.rows=3;ta.placeholder=o.id==='fri'?'Ví dụ: ra xong phần mặt đứng '+cur.id+' trong tuần':'Ví dụ: ra lại tờ CB-AR-15 theo bản 21.1';lab.append(ta);
+ const lab=el('label',null,'Giao việc cho Friday · dự án '+cur.id);
+ const ta=el('textarea');ta.required=true;ta.rows=3;ta.placeholder='Ví dụ: ra xong phần mặt đứng '+cur.id+' trong tuần';lab.append(ta);
  const lab2=el('label',null,'Hạn');const due=el('input');due.type='date';lab2.append(due);
  const btn=el('button','go','Giao việc');btn.type='submit';
  const msg=el('p','hint');
@@ -141,10 +142,10 @@ function liveDetail(o){
   btn.disabled=false;});
  box.append(f);detail.append(box);}
 function fillList(o,list){list.replaceChildren();const ks=mine(o.id);
- if(!ks.length){list.append(el('p','hint','Chưa có phiếu nào cho vai này ở '+cur.id+'.'));return;}
+ if(!ks.length){list.append(el('p','hint',o.id==='fri'?'Chưa có phiếu nào ở '+cur.id+'.':'Đang rảnh, chưa có việc Friday giao.'));return;}
  for(const k of ks.slice(0,6)){const it=el('div','tk');
   const head=el('div','tk-h');head.append(el('strong',null,k.job),el('span','tk-st st-'+(STATE_OF[k.trang_thai]??'idle'),k.trang_thai));
-  const meta=el('p','tk-m',(k.ma_phieu||k.id)+' · '+fmt(k.tao_luc)+(k.han?' · hạn '+k.han:''));
+  const meta=el('p','tk-m',(o.id==='fri'?'':k.du_an+' · ')+(k.ma_phieu||k.id)+' · '+fmt(k.tao_luc)+(k.han?' · hạn '+k.han:''));
   it.append(head,meta);
   if(k.mo_ta)it.append(el('p','tk-m',k.mo_ta));
   if(k.cau_hoi&&!k.tra_loi&&db){const q=el('div','tk-q');q.append(el('p',null,'Hỏi: '+k.cau_hoi));const inp=el('input');inp.placeholder='Trả lời của anh';const b=el('button','go','Gửi');b.type='button';b.onclick=async()=>{if(!inp.value.trim())return;b.disabled=true;try{await db.doc('phieu/'+k.id).update({tra_loi:inp.value.trim(),tra_loi_luc:new Date().toISOString()});}catch{b.disabled=false;}};q.append(inp,b);it.append(q);}
@@ -164,3 +165,8 @@ render('proj');
  if(!db){dbState='off';if(sel!=='proj')pick(sel);return;}
  dbState='on';document.querySelector('#inbox').textContent='Đang tải phiếu…';
  db.collection('phieu').onSnapshot(s=>{tickets=s.docs.map(d=>({id:d.id,...d.data()}));refreshLive();},()=>{document.querySelector('#inbox').textContent='Không tải được phiếu';});})();
+
+(()=>{const ib=document.querySelector('#inbox');ib.setAttribute('role','button');ib.setAttribute('tabindex','0');ib.style.cursor='pointer';ib.title='Mở việc đang chờ';
+ const go=()=>{const k=tickets.find(k=>(k.cau_hoi&&!k.tra_loi)||k.trang_thai==='Chờ sếp duyệt')||tickets.find(k=>k.trang_thai==='Chờ nhận');if(!k)return;
+  const pr=projects.find(p=>p.id===k.du_an);if(pr)cur=pr;render(k.nguoi_lam);setTimeout(()=>{const t=document.querySelector('.tk-q input, .tk-a .go')||document.querySelector('#tk-list');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});if(t.focus)t.focus();}},50);};
+ ib.addEventListener('click',go);ib.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});})();
