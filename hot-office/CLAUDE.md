@@ -86,13 +86,16 @@ Xong: 3 phiếu (CB-AR-15, 16, 17 đã qua QC)
 Cần sếp chốt: 1 – lam mặt tiền GVB: gỗ hay nhôm giả gỗ?
 ```
 
-## 11. Văn phòng ảo – nhận việc sếp giao trên trang
+## 11. Văn phòng ảo – nhận việc qua Friday runner
 
-Trang: Văn phòng ảo HOT (artifact `4e123b6d-6661-4e7e-9bf5-770d65a2481c`). Sếp giao việc, trả lời câu hỏi, duyệt / trả lại ngay trên trang; mọi thứ lưu ở kho chung, collection `phieu`.
+Văn phòng ảo: web **hot-virtual-office.netlify.app**, dữ liệu ở Supabase (project `hot-virtual-office`): `docs` (collection `phieu`, `du_an`), `messages`, `y_kien` (góp ý của Thông theo đợt), `pcs`. Artifact cũ chỉ còn là bản demo, không đọc/ghi nữa.
 
-Mỗi lần sếp nhắn **"nhận việc mới"**, mỗi lần họp, và mỗi lần chạy theo lịch:
-1. Đọc `phieu` (db_query) các phiếu `trang_thai` = `Chờ nhận` → lập phiếu trong `giao-viec/` (ghi `nguon: văn phòng ảo <id>`), rồi cập nhật phiếu trên trang: `trang_thai: Đang làm`, `ma_phieu: <mã repo>`. Phiếu giao cho `fri` = trưởng phòng tự tách việc.
-2. Phiếu có `tra_loi` mới → chuyển câu trả lời cho nhân viên, làm tiếp.
-3. Phiếu `Sếp đã duyệt` → làm bước sau duyệt (ví dụ chép lên ổ G), rồi `trang_thai: Xong`. Phiếu `Sếp trả lại` → hỏi sếp lý do nếu chưa rõ, giao làm lại.
-4. Khi nhân viên vướng: ghi `cau_hoi` lên phiếu trên trang (và trong phiếu repo). Khi QC đạt và cần sếp duyệt: `trang_thai: Chờ sếp duyệt`.
-Trạng thái dùng trên trang: Chờ nhận · Đang làm · Vướng · Chờ kiểm tra · Chờ sếp duyệt · Sếp đã duyệt · Sếp trả lại · Xong.
+Trên mỗi PC chạy **Friday runner** (`Desktop\BINH\friday-runner`). Runner hỏi Supabase, thấy phiếu `Đang làm` của máy mình thì viết `.friday/phieu-<mã>.md` và mở một phiên Claude Code ở thư mục này (mỗi đợt góp ý một phiên, tự bật Remote Control). Phiên đó:
+
+1. Đọc `.friday/phieu-<mã>.md`, `du-an/<DỰ ÁN>.md` và các `.friday/*<DỰ ÁN>*.xong.md` trước khi làm. Không đọc lại lịch sử chat cũ.
+2. Làm đúng vai trưởng phòng (mục 1–4): tách việc, lập phiếu trong `giao-viec/`, gọi đúng nhân viên, qua NV Kiểm tra (và NV Phản biện nếu là hồ sơ phát hành). **Không tự làm việc chuyên môn.**
+3. Cần sếp quyết mà vẫn làm tiếp được: ghi `.friday/phieu-<mã>.hoi-<số>.md` (ngắn, có phương án A/B và đề xuất). Runner tự đưa lên phiếu (`cau_hoi`) và tin nhắn Friday của dự án. Bị chặn hẳn: ghi `.friday/phieu-<mã>.vuong.md` rồi dừng.
+4. Khi xong: ghi `.friday/phieu-<mã>.xong.md` (đầu ra, đường dẫn file, việc tồn) và thêm 3–6 dòng vào mục `## Nhật ký đợt` của `du-an/<DỰ ÁN>.md`. Runner chuyển phiếu sang `Chờ anh duyệt` (hoặc `Vướng`).
+
+Không tự đổi trạng thái phiếu trên Supabase trừ khi sếp bảo; runner lo phần đó.
+Trạng thái phiếu: Đang làm · Tạm dừng · Vướng · Chờ anh duyệt · Lỗi · Xong.
