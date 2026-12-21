@@ -26,3 +26,4 @@ Ghi bằng skill **ghi-bai-hoc**. Mỗi bài học một dòng. Lặp từ 2 l�
 2026-12-12 | MB tổng thể | Ranh xây dựng lệch ranh đất một khe lẻ (50) → khoảng lùi bằng 0 thì ranh xây dựng trùng ranh đất, không để khe hở | lần: 1
 2026-12-12 | mặt đứng | Lộ khung cột dầm trên mặt đứng → ẩn cột dầm; chỗ nào ẩn đi bị lộ lỗ thì giữ và hỏi lại | lần: 1
 2026-12-12 | thống kê vật liệu | Bảng có vật liệu tạm (màu thể hiện), tên vật liệu trong model khác chú thích → bỏ vật liệu tạm khỏi thống kê; đổi tên vật liệu trong model trùng tên chú thích (lưu bản mới) | lần: 1
+2026-12-21 | rà soát skill | Nhanh (3 file đổi từ 14/12): Giữ 0, Sửa nhẹ 3, Gộp 0, Bỏ 0; mâu thuẫn "Không tỷ lệ" (quy-chuan §3, kiem-tra vòng 2) với bài học 12/12; chờ đưa vào skill: "không chạy Ruby khi đang xuất" (lần 2) | lần: 1
